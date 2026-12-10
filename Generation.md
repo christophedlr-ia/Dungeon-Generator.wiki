@@ -23,14 +23,17 @@ Quelques salles bâties sont posées, puis un automate cellulaire creuse des gro
 ### Voronoï (`V`)
 Des sites sont tirés au hasard et chaque case rejoint le plus proche : la carte devient un diagramme de Voronoï. Une relaxation de Lloyd (chaque site va au centre de sa région) évite les régions trop inégales. Les bords de chaque région deviennent des murs et l'intérieur une salle polygonale, sauf quelques régions laissées en roche, surtout au bord de la carte. Les salles sont reliées par un arbre couvrant minimal. Donne un plan dense, aux murs obliques.
 
+### Marche aléatoire (`R`)
+Un marcheur creuse en titubant (*drunkard's walk*). Pour une salle, il repart plusieurs fois du même point et avance au hasard : il en sort une pièce aux murs déchiquetés. Pour un couloir, il garde une vague direction : la moitié de ses pas la suivent, presque tous les autres partent de côté. S'il aboutit dans la roche, assez loin du reste, il y creuse une nouvelle salle ; sinon, la tentative est oubliée. Comme chaque couloir part d'une salle existante, tout est relié d'office. Donne un plan chaotique, aux airs de ruines.
+
 ### Formes
-Rectangle, octogone, ellipse, losange, croix, équerre, té, anneau, composite, caverne et polygone (Voronoï seulement). Le tirage dépend de la place disponible : un anneau demande au moins 9 cases de côté. Seule la plus grande partie connexe est gardée ; en dessous de 14 cases, la salle redevient un rectangle.
+Rectangle, octogone, ellipse, losange, croix, équerre, té, anneau, composite, caverne, polygone (Voronoï seulement) et irrégulière (marche aléatoire seulement). Le tirage dépend de la place disponible : un anneau demande au moins 9 cases de côté. Seule la plus grande partie connexe est gardée ; en dessous de 14 cases, la salle redevient un rectangle.
 
 ## 2. Ajouter des boucles
 Un arbre obligerait à revenir sans cesse sur ses pas. Quelques liaisons entre salles proches sont donc ajoutées, au plus une pour cinq salles (et au moins une tentée).
 
 ## 3. Creuser les couloirs
-Chaque liaison suit le chemin le moins coûteux (Dijkstra) d'un centre de salle à l'autre. Les coûts façonnent le tracé :
+Chaque liaison suit le chemin le moins coûteux (Dijkstra) d'un centre de salle à l'autre. Avec la marche aléatoire, cela ne concerne que les boucles. Les coûts façonnent le tracé :
 
 | Situation | Effet |
 |---|---|
@@ -39,7 +42,7 @@ Chaque liaison suit le chemin le moins coûteux (Dijkstra) d'un centre de salle 
 | Salle tierce | Très cher : on ne la traverse qu'en dernier recours |
 | Virage | Cher, donc des couloirs droits, sauf s'ils sont sinueux |
 
-Un couloir fait 1 case de large (45 %), 2 (35 %) ou 3 (20 %). Hors cavernes, un quart des couloirs sont sinueux.
+Un couloir fait 1 case de large (45 %), 2 (35 %) ou 3 (20 %). Dans les cavernes et la marche aléatoire, ils sont sinueux ; ailleurs, un quart le sont.
 
 ## 4. Poser les portes
 Une porte n'est posée qu'à l'entrée d'une salle bâtie, si l'ouverture fait au plus 3 cases entre deux murs. 80 % des ouvertures valides en reçoivent une, dont un quart de grilles en fer.

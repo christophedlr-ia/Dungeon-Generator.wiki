@@ -17,6 +17,7 @@ BM-K7RM2QXD
 | `D` | Dispersion | | `M` | Moyen | 92 × 64 |
 | `C` | Cavernes | | `G` | Grand | 132 × 92 |
 | `V` | Voronoï | | | | |
+| `R` | Marche aléatoire | | | | |
 
 Le code complet suffit donc à retrouver un donjon, quels que soient les réglages en cours.
 
