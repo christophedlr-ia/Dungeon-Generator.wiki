@@ -20,8 +20,11 @@ Des salles sont posées au hasard si la place est libre, les grandes d'abord. Un
 ### Cavernes (`C`)
 Quelques salles bâties sont posées, puis un automate cellulaire creuse des grottes dans le reste : du bruit, lissé en cinq passes. Les grottes de moins de 26 cases sont rebouchées. Le tout est relié par un arbre couvrant minimal et des galeries sinueuses, sans portes.
 
+### Voronoï (`V`)
+Des sites sont tirés au hasard et chaque case rejoint le plus proche : la carte devient un diagramme de Voronoï. Une relaxation de Lloyd (chaque site va au centre de sa région) évite les régions trop inégales. Les bords de chaque région deviennent des murs et l'intérieur une salle polygonale, sauf quelques régions laissées en roche, surtout au bord de la carte. Les salles sont reliées par un arbre couvrant minimal. Donne un plan dense, aux murs obliques.
+
 ### Formes
-Rectangle, octogone, ellipse, losange, croix, équerre, té, anneau, composite et caverne. Le tirage dépend de la place disponible : un anneau demande au moins 9 cases de côté. Seule la plus grande partie connexe est gardée ; en dessous de 14 cases, la salle redevient un rectangle.
+Rectangle, octogone, ellipse, losange, croix, équerre, té, anneau, composite, caverne et polygone (Voronoï seulement). Le tirage dépend de la place disponible : un anneau demande au moins 9 cases de côté. Seule la plus grande partie connexe est gardée ; en dessous de 14 cases, la salle redevient un rectangle.
 
 ## 2. Ajouter des boucles
 Un arbre obligerait à revenir sans cesse sur ses pas. Quelques liaisons entre salles proches sont donc ajoutées, au plus une pour cinq salles (et au moins une tentée).
