@@ -88,6 +88,11 @@ Le bruit de Simplex est le successeur de celui de Perlin, du même auteur. Il s'
 
 Des salles bâties s'intercalent entre les grottes. Un arbre couvrant minimal relie le tout en empruntant les galeries, puis celles restées isolées sont raccordées. Comme pour Perlin, le calcul se fait en nombres entiers. Donne un réseau de galeries naturelles, sans portes.
 
+### Backtracking récursif (`T`)
+C'est l'autre grand algorithme de labyrinthe. Il avance d'une case à l'autre dans une direction tirée au hasard tant qu'il reste une case libre à côté. Bloqué, il revient sur ses pas (*backtracking*) jusqu'au dernier embranchement inexploré, puis repart. Le retour se fait avec une pile plutôt que par de vrais appels récursifs.
+
+Les salles, les liaisons et la largeur des passages suivent les mêmes règles que pour le [labyrinthe de Prim](#labyrinthe-de-prim-l) ; seul le dédale change. Prim progresse dans toutes les directions à la fois et laisse beaucoup de petits culs-de-sac. Le backtracking suit un chemin aussi loin que possible : il donne de longs couloirs tortueux, avec moins d'embranchements, où une erreur coûte un long détour.
+
 ### Formes
 Rectangle, octogone, ellipse, losange, croix, équerre, té, anneau, composite, caverne, polygone (Voronoï seulement) et irrégulière (marche aléatoire seulement). Le tirage dépend de la place disponible : un anneau demande au moins 9 cases de côté. Seule la plus grande partie connexe est gardée ; en dessous de 14 cases, la salle redevient un rectangle.
 

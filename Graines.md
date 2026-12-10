@@ -25,6 +25,7 @@ BM-K7RM2QXD
 | `A` | Agrégation (DLA) | | | | |
 | `G` | Grammaire générative | | | | |
 | `X` | Bruit de Simplex | | | | |
+| `T` | Backtracking récursif | | | | |
 
 Le code complet suffit donc à retrouver un donjon, quels que soient les réglages en cours.
 
