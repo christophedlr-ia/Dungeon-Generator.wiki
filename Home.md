@@ -1,1 +1,14 @@
-Welcome to the Dungeon-Generator wiki!
+# Générateur de donjons
+
+Application C++20 / SFML 3.1 qui génère des donjons dark fantasy à partir d'une graine.
+Tous les visuels sont produits par le code.
+
+## Utiliser
+- [Installation](Installation) : compiler et lancer l'application
+- [Guide d'utilisation](Guide-utilisation) : le menu, la carte et les raccourcis
+- [Graines](Graines) : retrouver ou partager un donjon
+
+## Comprendre
+- [Génération](Generation) : algorithmes, salles, couloirs, portes et mobilier
+- [Rendu](Rendu) : pierres, lumière et animations
+- [Architecture](Architecture) : organisation du code, tests et points d'extension

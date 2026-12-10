@@ -1,0 +1,62 @@
+# Génération
+
+`generate()` est une fonction pure : une graine en entrée, un donjon en sortie. Le donjon est une grille de cases (roche, salle, couloir), avec une marge de roche tout autour.
+
+1. [Placer les salles](#1-placer-les-salles) et décider lesquelles relier
+2. [Ajouter des boucles](#2-ajouter-des-boucles)
+3. [Creuser les couloirs](#3-creuser-les-couloirs)
+4. [Poser les portes](#4-poser-les-portes)
+5. [Donner un rôle aux salles](#5-donner-un-rôle-aux-salles)
+6. [Meubler et éclairer](#6-meubler-et-éclairer)
+
+## 1. Placer les salles
+
+### Partition (`B`)
+Découpage binaire (BSP) : la carte est coupée en deux récursivement, jusqu'à des zones d'au moins 11 cases de côté. Presque chaque zone reçoit une salle. En remontant, on relie les deux salles les plus proches de chaque paire de moitiés. Donne un plan ordonné.
+
+### Dispersion (`D`)
+Des salles sont posées au hasard si la place est libre, les grandes d'abord. Un arbre couvrant minimal (Prim) les relie ensuite au plus court. Donne un plan irrégulier.
+
+### Cavernes (`C`)
+Quelques salles bâties sont posées, puis un automate cellulaire creuse des grottes dans le reste : du bruit, lissé en cinq passes. Les grottes de moins de 26 cases sont rebouchées. Le tout est relié par un arbre couvrant minimal et des galeries sinueuses, sans portes.
+
+### Formes
+Rectangle, octogone, ellipse, losange, croix, équerre, té, anneau, composite et caverne. Le tirage dépend de la place disponible : un anneau demande au moins 9 cases de côté. Seule la plus grande partie connexe est gardée ; en dessous de 14 cases, la salle redevient un rectangle.
+
+## 2. Ajouter des boucles
+Un arbre obligerait à revenir sans cesse sur ses pas. Quelques liaisons entre salles proches sont donc ajoutées, au plus une pour cinq salles (et au moins une tentée).
+
+## 3. Creuser les couloirs
+Chaque liaison suit le chemin le moins coûteux (Dijkstra) d'un centre de salle à l'autre. Les coûts façonnent le tracé :
+
+| Situation | Effet |
+|---|---|
+| Couloir existant | Bon marché : les couloirs se rejoignent |
+| Roche | Coût normal, plus élevé au ras des salles pour ne pas en abattre les murs |
+| Salle tierce | Très cher : on ne la traverse qu'en dernier recours |
+| Virage | Cher, donc des couloirs droits, sauf s'ils sont sinueux |
+
+Un couloir fait 1 case de large (45 %), 2 (35 %) ou 3 (20 %). Hors cavernes, un quart des couloirs sont sinueux.
+
+## 4. Poser les portes
+Une porte n'est posée qu'à l'entrée d'une salle bâtie, si l'ouverture fait au plus 3 cases entre deux murs. 80 % des ouvertures valides en reçoivent une, dont un quart de grilles en fer.
+
+## 5. Donner un rôle aux salles
+- **Entrée** : la salle la plus éloignée, à pied, d'une salle tirée au hasard.
+- **Salle du trône maudit** : loin de l'entrée, en favorisant les grandes salles.
+- **Trésor** : dans les culs-de-sac ; à défaut, dans la salle la moins reliée. Plus le donjon est grand, plus il peut y en avoir.
+- **Autres** : grande salle, crypte, bibliothèque interdite, chambre rituelle, ossuaire, salle engloutie, salle de garde ou grotte, au hasard.
+
+## 6. Meubler et éclairer
+Le mobilier dépend du rôle et laisse libres les cases du tracé des couloirs. Les torches s'accrochent aux murs, avec une couleur propre au rôle :
+
+| Rôle | Lumière |
+|---|---|
+| Salle du trône | Rouge |
+| Crypte | Verte |
+| Chambre rituelle | Violette |
+| Trésor | Dorée |
+| Salle engloutie | Turquoise |
+| Autres | Orangée |
+
+Des détails (toiles d'araignée, os, gravats, sang) sont enfin semés un peu partout.
