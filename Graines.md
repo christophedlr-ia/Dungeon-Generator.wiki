@@ -20,6 +20,7 @@ BM-K7RM2QXD
 | `R` | Marche aléatoire | | | | |
 | `L` | Labyrinthe de Prim | | | | |
 | `N` | Bruit de Perlin | | | | |
+| `W` | Fonction d'onde | | | | |
 
 Le code complet suffit donc à retrouver un donjon, quels que soient les réglages en cours.
 

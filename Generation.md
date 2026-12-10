@@ -36,6 +36,13 @@ Des salles bâties sont posées d'abord. Un bruit de Perlin à deux octaves donn
 
 Les lacs évitent l'entrée, la salle du trône et les trésors, et laissent un passage à sec sur le trajet des couloirs. Le bruit est calculé en nombres entiers : des nombres à virgule pourraient donner des résultats différents d'une machine à l'autre.
 
+### Fonction d'onde (`W`)
+C'est le *Wave Function Collapse*. La carte devient une grille de tuiles de 6 × 6 cases : roche, couloir, ou morceau de salle. Chaque côté d'une tuile est un mur, un passage (étroit, moyen ou large) ou une ouverture sur la suite de la salle, et deux tuiles voisines doivent s'accorder.
+
+Au départ, chaque emplacement peut encore devenir n'importe quelle tuile. On choisit celui à qui il reste le moins de possibilités, on y tire une tuile au hasard (certaines sont plus fréquentes que d'autres), puis on retire autour tout ce qui ne s'accorde plus, de proche en proche. Si un emplacement n'a plus aucune possibilité, on revient en arrière et on écarte le dernier choix.
+
+Comme les tuiles ne connaissent que leurs voisines, on tire à nouveau la carte (40 fois au plus) s'il y a trop peu de salles ou si l'une dépasse 10 tuiles. Les couloirs en boucle qui ne mènent à aucune salle sont rebouchés, et les parties restées isolées sont reliées au plus court. Donne un plan dense, aux grandes salles en L, en U ou en escalier.
+
 ### Formes
 Rectangle, octogone, ellipse, losange, croix, équerre, té, anneau, composite, caverne, polygone (Voronoï seulement) et irrégulière (marche aléatoire seulement). Le tirage dépend de la place disponible : un anneau demande au moins 9 cases de côté. Seule la plus grande partie connexe est gardée ; en dessous de 14 cases, la salle redevient un rectangle.
 
@@ -43,7 +50,7 @@ Rectangle, octogone, ellipse, losange, croix, équerre, té, anneau, composite, 
 Un arbre obligerait à revenir sans cesse sur ses pas. Quelques liaisons entre salles proches sont donc ajoutées, au plus une pour cinq salles (et au moins une tentée).
 
 ## 3. Creuser les couloirs
-Chaque liaison suit le chemin le moins coûteux (Dijkstra) d'un centre de salle à l'autre. Avec la marche aléatoire, cela ne concerne que les boucles. Les coûts façonnent le tracé :
+Chaque liaison suit le chemin le moins coûteux (Dijkstra) d'un centre de salle à l'autre. Avec la marche aléatoire, cela ne concerne que les boucles ; avec la fonction d'onde, que les boucles et les parties isolées. Les coûts façonnent le tracé :
 
 | Situation | Effet |
 |---|---|
