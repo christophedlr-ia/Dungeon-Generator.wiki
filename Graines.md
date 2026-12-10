@@ -24,6 +24,7 @@ BM-K7RM2QXD
 | `S` | L-système | | | | |
 | `A` | Agrégation (DLA) | | | | |
 | `G` | Grammaire générative | | | | |
+| `X` | Bruit de Simplex | | | | |
 
 Le code complet suffit donc à retrouver un donjon, quels que soient les réglages en cours.
 

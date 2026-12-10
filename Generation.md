@@ -80,6 +80,14 @@ Les minuscules sont les salles : `g` garde, `h` grande salle, `c` crypte, `o` os
 
 L'entrée est posée sur un côté de la carte, puis le chemin principal jusqu'au trône, puis les branches. Chaque salle se place près de celle qui la précède dans la phrase, ou d'une voisine si la place manque. D'autres quartiers s'ajoutent ensuite tant que le donjon est trop petit. Contrairement au L-système, qui dessine une plante, la grammaire donne un sens aux salles : les rôles viennent d'elle, et non de l'étape 5. Les boucles ne créent jamais de raccourci vers le trône ou un trésor.
 
+### Bruit de Simplex (`X`)
+Le bruit de Simplex est le successeur de celui de Perlin, du même auteur. Il s'appuie sur une grille de triangles au lieu de carrés, ce qui évite les directions privilégiées. Il sert ici deux fois :
+
+- **Les grottes** sont les sommets d'un premier relief (les 14 % les plus hauts, à partir de 20 cases).
+- **Les galeries** suivent les courbes de niveau zéro d'un second relief, là où le bruit change de signe. Elles serpentent donc entre bosses et creux, avec une largeur irrégulière, et se referment souvent en boucles.
+
+Des salles bâties s'intercalent entre les grottes. Un arbre couvrant minimal relie le tout en empruntant les galeries, puis celles restées isolées sont raccordées. Comme pour Perlin, le calcul se fait en nombres entiers. Donne un réseau de galeries naturelles, sans portes.
+
 ### Formes
 Rectangle, octogone, ellipse, losange, croix, équerre, té, anneau, composite, caverne, polygone (Voronoï seulement) et irrégulière (marche aléatoire seulement). Le tirage dépend de la place disponible : un anneau demande au moins 9 cases de côté. Seule la plus grande partie connexe est gardée ; en dessous de 14 cases, la salle redevient un rectangle.
 
@@ -96,7 +104,7 @@ Chaque liaison suit le chemin le moins coûteux (Dijkstra) d'un centre de salle 
 | Salle tierce | Très cher : on ne la traverse qu'en dernier recours |
 | Virage | Cher, donc des couloirs droits, sauf s'ils sont sinueux |
 
-Hors labyrinthe, un couloir fait 1 case de large (45 %), 2 (35 %) ou 3 (20 %). Dans les cavernes, le bruit de Perlin, l'agrégation et la marche aléatoire, ils sont sinueux ; ailleurs, un quart le sont.
+Hors labyrinthe, un couloir fait 1 case de large (45 %), 2 (35 %) ou 3 (20 %). Dans les cavernes, les bruits de Perlin et de Simplex, l'agrégation et la marche aléatoire, ils sont sinueux ; ailleurs, un quart le sont.
 
 ## 4. Poser les portes
 Une porte n'est posée qu'à l'entrée d'une salle bâtie, si l'ouverture fait au plus 3 cases entre deux murs. 80 % des ouvertures valides en reçoivent une, dont un quart de grilles en fer.
