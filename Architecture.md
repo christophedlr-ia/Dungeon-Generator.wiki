@@ -17,7 +17,7 @@ L'interface est en français ; le code, les commentaires et les commits sont en 
 `Application::request()` enregistre la demande. La génération et le dessin tournent dans un `std::async` pendant que la carte se voile ; seul l'envoi de la texture se fait dans le fil principal. Si une nouvelle demande arrive entre-temps, le résultat devenu inutile est jeté.
 
 ## Tests
-Le test génère 1 110 donjons et vérifie pour chacun que :
+Le test génère 1 295 donjons et vérifie pour chacun que :
 - le code de la graine redonne le même donjon ;
 - toutes les cases de sol sont accessibles ;
 - il y a une entrée, une salle du trône et au moins un trésor.

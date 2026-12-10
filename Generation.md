@@ -31,6 +31,11 @@ Les salles sont posées d'abord, puis un labyrinthe remplit la roche qui reste. 
 
 Les liaisons entre salles empruntent ensuite le labyrinthe : percer un mur coûte très cher, donc c'est rare. Cela crée tout de même quelques raccourcis. Enfin, toute partie du labyrinthe restée isolée est raccordée. Les passages font 1 case de large, ou 2 pour environ un donjon sur trois.
 
+### Bruit de Perlin (`N`)
+Comme pour les cavernes, quelques salles bâties sont posées d'abord. Un bruit de Perlin à deux octaves donne ensuite un relief à la carte : les hauteurs restent en roche et les creux deviennent des grottes. Dans la plupart d'entre elles, les points les plus profonds forment un lac. Le relief remonte près des bords, pour que les grottes ne soient pas coupées net. Les grottes de moins de 22 cases sont rebouchées et le tout est relié par un arbre couvrant minimal.
+
+Les lacs évitent l'entrée, la salle du trône et les trésors, et laissent un passage à sec sur le trajet des couloirs. Le bruit est calculé en nombres entiers : des nombres à virgule pourraient donner des résultats différents d'une machine à l'autre.
+
 ### Formes
 Rectangle, octogone, ellipse, losange, croix, équerre, té, anneau, composite, caverne, polygone (Voronoï seulement) et irrégulière (marche aléatoire seulement). Le tirage dépend de la place disponible : un anneau demande au moins 9 cases de côté. Seule la plus grande partie connexe est gardée ; en dessous de 14 cases, la salle redevient un rectangle.
 
@@ -47,7 +52,7 @@ Chaque liaison suit le chemin le moins coûteux (Dijkstra) d'un centre de salle 
 | Salle tierce | Très cher : on ne la traverse qu'en dernier recours |
 | Virage | Cher, donc des couloirs droits, sauf s'ils sont sinueux |
 
-Hors labyrinthe, un couloir fait 1 case de large (45 %), 2 (35 %) ou 3 (20 %). Dans les cavernes et la marche aléatoire, ils sont sinueux ; ailleurs, un quart le sont.
+Hors labyrinthe, un couloir fait 1 case de large (45 %), 2 (35 %) ou 3 (20 %). Dans les cavernes, le bruit de Perlin et la marche aléatoire, ils sont sinueux ; ailleurs, un quart le sont.
 
 ## 4. Poser les portes
 Une porte n'est posée qu'à l'entrée d'une salle bâtie, si l'ouverture fait au plus 3 cases entre deux murs. 80 % des ouvertures valides en reçoivent une, dont un quart de grilles en fer.
