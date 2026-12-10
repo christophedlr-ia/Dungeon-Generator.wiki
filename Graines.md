@@ -18,6 +18,7 @@ BM-K7RM2QXD
 | `C` | Cavernes | | `G` | Grand | 132 × 92 |
 | `V` | Voronoï | | | | |
 | `R` | Marche aléatoire | | | | |
+| `L` | Labyrinthe de Prim | | | | |
 
 Le code complet suffit donc à retrouver un donjon, quels que soient les réglages en cours.
 
