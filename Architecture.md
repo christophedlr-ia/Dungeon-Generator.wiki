@@ -43,8 +43,7 @@ Il vérifie aussi que toutes les formes et toutes les largeurs de couloir appara
 **Un meuble**
 1. L'ajouter à `PropKind` et le placer dans `Furnisher` (`Furnish.cpp`).
 2. Le peindre dans `paintProp()` (`Props.cpp`).
-3. Lui donner un identifiant JSON dans `id()` et, s'il arrête les personnages, l'ajouter à `isSolid()` (`Export.cpp`).
 
-Formes, rôles et algorithmes ont aussi leur identifiant dans `Export.cpp`.
+Formes, rôles et algorithmes ont aussi un identifiant JSON, dans `Export.cpp`.
 
 Ces changements modifient les donjons des graines existantes : voir [Graines](Graines).

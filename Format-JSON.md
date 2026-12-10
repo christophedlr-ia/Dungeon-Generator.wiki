@@ -50,7 +50,8 @@ L'origine est en haut à gauche, `x` va vers la droite et `y` vers le bas. L'uni
 | `entrance`, `boss` | Salle et case de l'entrée (le point de départ) et de la salle du trône |
 | `grid` | La carte, case par case |
 | `rooms`, `corridors`, `doors` | Salles, couloirs et portes |
-| `entities`, `lights` | Mobilier et sources de lumière |
+
+La base se limite à la structure du donjon. Le mobilier, la décoration et les lumières visibles à l'écran ne sont **pas** exportés : ils ne servent qu'à l'aperçu, et meubler le donjon revient aux générateurs suivants.
 
 ### `grid`
 `tiles[y][x]` donne la nature de la case, dont `legend` précise le type et si l'on peut y marcher :
@@ -77,32 +78,17 @@ Toutes les cases praticables sont reliées entre elles. `rooms[y][x]` donne l'`i
 ### `doors`
 `id`, `type` (`wood` ou `iron`), `axis` (axe de l'ouverture), `cells` (cases occupées) et `rooms` (salles voisines).
 
-### `entities`
-
-| Champ | Contenu |
-|---|---|
-| `id`, `type` | Types : `stairs`, `throne`, `carpet`, `pillar`, `sarcophagus`, `chest`, `gold`, `bookshelf`, `table`, `rune-circle`, `bones`, `skull`, `barrel`, `crate`, `rubble`, `blood`, `web`, `mushroom`, `stalagmite`, `candle`, `brazier`, `torch`, `banner` |
-| `x`, `y` | Centre |
-| `cell` | Case de sol occupée, ou devant l'objet s'il est au mur |
-| `room` | Salle, ou `null` dans un couloir |
-| `mount` | `floor` ou `wall` |
-| `solid` | Arrête les personnages. En bloquant la `cell` de chaque objet solide, le reste du sol demeure entièrement accessible. |
-| `size`, `mirrored` | Échelle (rayon en cases pour `rune-circle`) ; image retournée |
-| `rotation` | Degrés, dans le sens horaire |
-| `variant` | Nombre aléatoire, pour choisir une apparence |
-
-### `lights`
-`id`, `type` (`flame`, `candle`, `glow`), `x`, `y`, `radius` (en cases), `color` (`#rrggbb`) et `intensity`.
-
 ## Une couche
 
 | Champ | Contenu |
 |---|---|
 | `generator` | `name` et `version`, obligatoire |
 | `seed` | Graine de ce générateur, facultative |
-| `entities` | Objets ajoutés, décrits comme ceux de la base ; seuls `id`, `type`, `x` et `y` sont obligatoires. `id` est unique dans la couche, et `properties` est libre. |
-| `annotations` | Propriétés ajoutées aux éléments de la base : `rooms`, `corridors`, `doors`, `entities` ou `lights`, par `id` |
+| `entities` | Objets posés sur la carte (monstres, meubles, lumières…) |
+| `annotations` | Propriétés ajoutées aux éléments de la base : `rooms`, `corridors` ou `doors`, par `id` |
 | `data` | Tout ce qui n'entre pas dans les autres champs |
+
+Chaque objet de `entities` a un `id` unique dans la couche, un `type`, et un centre `x`, `y`. Il peut aussi avoir `cell` (case de sol), `room` (salle, ou `null`), `solid` (arrête les personnages), `size`, `rotation` (degrés, sens horaire) et `properties`, libre.
 
 ```json
 "layers": {
@@ -122,8 +108,8 @@ Toutes les cases praticables sont reliées entre elles. `rooms[y][x]` donne l'`i
 
 ## Lire le fichier dans un jeu
 1. Vérifier `format` et `version`.
-2. Construire la carte avec `base.grid`, puis placer portes, mobilier et lumières.
+2. Construire la carte avec `base.grid`, puis placer les portes.
 3. Appliquer les couches connues et ignorer les autres, ainsi que les champs et types inconnus.
 
 ## Versions
-Un ajout (champ, type d'objet, rôle…) garde le même numéro de `version`. Il n'augmente que si un lecteur existant ne peut plus lire le fichier.
+Un ajout (champ, rôle, forme…) garde le même numéro de `version`. Il n'augmente que si un lecteur existant ne peut plus lire le fichier.

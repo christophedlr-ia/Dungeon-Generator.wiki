@@ -12,7 +12,7 @@
 | **Registre** | Nombre de salles, de formes, de couloirs (par largeur), de portes et de trésors. |
 | **Noms** | Affiche ou masque les noms sur la carte. |
 | **Recentrer** | Montre tout le donjon. |
-| **Exporter** | Enregistre le donjon affiché en JSON dans `~/Dungeon-Generator`, sans jamais écraser un fichier : voir [Format JSON](Format-JSON). |
+| **Exporter** | Enregistre la structure du donjon affiché (sans mobilier ni lumières) en JSON dans `~/Dungeon-Generator`, sans jamais écraser un fichier : voir [Format JSON](Format-JSON). |
 
 Survoler une salle affiche son nom, sa forme et ses dimensions en cases.
 
