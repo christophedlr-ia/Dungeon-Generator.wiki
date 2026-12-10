@@ -9,7 +9,7 @@
 | `src/app` | Fenêtre, caméra et enchaînement des générations |
 | `tests` | Tests de la génération |
 
-Dans `src/gen`, `Generator.cpp` enchaîne les étapes déclarées dans `Steps.hpp` : `Layout.cpp` (salles), `Corridors.cpp` (couloirs et portes), `Furnish.cpp` (rôles, mobilier et nom).
+Dans `src/gen`, `Generator.cpp` enchaîne les étapes déclarées dans `Steps.hpp` : `Layout.cpp` (salles), `Corridors.cpp` (couloirs et portes), `Furnish.cpp` (rôles, mobilier et nom). `Export.cpp` écrit le donjon au [format JSON](Format-JSON), décrit par `schema/dungeon-map.schema.json`.
 
 L'interface est en français ; le code, les commentaires et les commits sont en anglais.
 
@@ -43,5 +43,8 @@ Il vérifie aussi que toutes les formes et toutes les largeurs de couloir appara
 **Un meuble**
 1. L'ajouter à `PropKind` et le placer dans `Furnisher` (`Furnish.cpp`).
 2. Le peindre dans `paintProp()` (`Props.cpp`).
+3. Lui donner un identifiant JSON dans `id()` et, s'il arrête les personnages, l'ajouter à `isSolid()` (`Export.cpp`).
+
+Formes, rôles et algorithmes ont aussi leur identifiant dans `Export.cpp`.
 
 Ces changements modifient les donjons des graines existantes : voir [Graines](Graines).

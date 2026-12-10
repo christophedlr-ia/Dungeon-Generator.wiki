@@ -1,0 +1,129 @@
+# Format JSON
+
+Le format `dungeon-map` sert à importer un donjon dans un jeu, ou à le faire enrichir par d'autres générateurs. Il est décrit par un [schéma JSON](https://github.com/christophedlr-ia/Dungeon-Generator/blob/main/schema/dungeon-map.schema.json), utilisable pour valider un fichier.
+
+## Exporter
+Bouton **Exporter** ou touche `E` : le fichier va dans `~/Dungeon-Generator`. En ligne de commande, sans fenêtre :
+
+```sh
+dungeon-generator --export donjon.json BM-ABC
+dungeon-generator --export - BM-ABC | autre-generateur
+```
+
+Un fichier existant n'est jamais écrasé, car il peut contenir le travail d'autres générateurs.
+
+## Principe
+
+```json
+{
+  "format": "dungeon-map",
+  "version": 1,
+  "base": { },
+  "layers": {
+    "exemple.monstres": { },
+    "exemple.serrures": { }
+  }
+}
+```
+
+- `base` : le donjon, écrit par Dungeon-Generator. C'est le point de départ obligatoire.
+- `layers` : une couche par générateur qui passe ensuite, dans n'importe quel ordre.
+
+## Règles pour un générateur
+1. **Ne jamais modifier `base`.**
+2. **N'écrire que dans sa couche**, sous une clé unique et stable (`auteur.nom`, en minuscules, chiffres, points et tirets). Relancé, il remplace sa propre couche.
+3. **Recopier le reste tel quel**, y compris les champs et les couches inconnus.
+4. **Ne dépendre d'aucune autre couche.** Le résultat ne doit venir que de `base` et de ses propres réglages : c'est ce qui rend l'ordre indifférent.
+5. **Ne désigner que des éléments de `base`**, par leur `id`.
+
+Deux couches peuvent donc poser un objet sur la même case, ou donner une même propriété à une salle : c'est le jeu qui choisit.
+
+## Repère
+L'origine est en haut à gauche, `x` va vers la droite et `y` vers le bas. L'unité est la case : la case `[3, 5]` couvre `x` de 3 à 4 et `y` de 5 à 6, son centre est `(3.5, 5.5)`.
+
+## La base
+
+| Champ | Contenu |
+|---|---|
+| `generator`, `name` | Générateur et version ; nom du donjon |
+| `seed` | Graine : `code` complet, `algorithm`, `size`, `text` |
+| `entrance`, `boss` | Salle et case de l'entrée (le point de départ) et de la salle du trône |
+| `grid` | La carte, case par case |
+| `rooms`, `corridors`, `doors` | Salles, couloirs et portes |
+| `entities`, `lights` | Mobilier et sources de lumière |
+
+### `grid`
+`tiles[y][x]` donne la nature de la case, dont `legend` précise le type et si l'on peut y marcher :
+
+| Caractère | Type | Praticable |
+|---|---|---|
+| espace | `rock` : roche pleine | non |
+| `#` | `wall` : roche au contact du sol | non |
+| `.` | `room` : sol de salle | oui |
+| `:` | `corridor` : sol de couloir | oui |
+| `~` | `water` : eau peu profonde | oui |
+
+Toutes les cases praticables sont reliées entre elles. `rooms[y][x]` donne l'`id` de la salle, ou `-1`.
+
+### `rooms`
+`id`, `role`, `label` (nom français), `shape`, `bounds`, `center` (case de sol la plus proche du milieu) et `area` (nombre de cases).
+
+- Rôles : `entrance`, `boss`, `treasure`, `hall`, `crypt`, `library`, `ritual`, `ossuary`, `flooded`, `guard`, `grotto`.
+- Formes : `rectangle`, `octagon`, `ellipse`, `diamond`, `cross`, `corner`, `tee`, `ring`, `composite`, `cave`, `polygon`, `ragged`.
+
+### `corridors`
+`id`, `from` et `to` (salles reliées), `width` et `path` (cases, du centre d'une salle à l'autre). Les passages secondaires d'un labyrinthe ne figurent que dans `grid`.
+
+### `doors`
+`id`, `type` (`wood` ou `iron`), `axis` (axe de l'ouverture), `cells` (cases occupées) et `rooms` (salles voisines).
+
+### `entities`
+
+| Champ | Contenu |
+|---|---|
+| `id`, `type` | Types : `stairs`, `throne`, `carpet`, `pillar`, `sarcophagus`, `chest`, `gold`, `bookshelf`, `table`, `rune-circle`, `bones`, `skull`, `barrel`, `crate`, `rubble`, `blood`, `web`, `mushroom`, `stalagmite`, `candle`, `brazier`, `torch`, `banner` |
+| `x`, `y` | Centre |
+| `cell` | Case de sol occupée, ou devant l'objet s'il est au mur |
+| `room` | Salle, ou `null` dans un couloir |
+| `mount` | `floor` ou `wall` |
+| `solid` | Arrête les personnages. En bloquant la `cell` de chaque objet solide, le reste du sol demeure entièrement accessible. |
+| `size`, `mirrored` | Échelle (rayon en cases pour `rune-circle`) ; image retournée |
+| `rotation` | Degrés, dans le sens horaire |
+| `variant` | Nombre aléatoire, pour choisir une apparence |
+
+### `lights`
+`id`, `type` (`flame`, `candle`, `glow`), `x`, `y`, `radius` (en cases), `color` (`#rrggbb`) et `intensity`.
+
+## Une couche
+
+| Champ | Contenu |
+|---|---|
+| `generator` | `name` et `version`, obligatoire |
+| `seed` | Graine de ce générateur, facultative |
+| `entities` | Objets ajoutés, décrits comme ceux de la base ; seuls `id`, `type`, `x` et `y` sont obligatoires. `id` est unique dans la couche, et `properties` est libre. |
+| `annotations` | Propriétés ajoutées aux éléments de la base : `rooms`, `corridors`, `doors`, `entities` ou `lights`, par `id` |
+| `data` | Tout ce qui n'entre pas dans les autres champs |
+
+```json
+"layers": {
+  "exemple.monstres": {
+    "generator": {"name": "Bestiaire", "version": "1.0"},
+    "seed": "GOULES",
+    "entities": [
+      {"id": 0, "type": "ghoul", "x": 23.5, "y": 11.5, "room": 1, "properties": {"hp": 12}}
+    ]
+  },
+  "exemple.serrures": {
+    "generator": {"name": "Serrurier", "version": "1.0"},
+    "annotations": {"doors": {"4": {"locked": true}}}
+  }
+}
+```
+
+## Lire le fichier dans un jeu
+1. Vérifier `format` et `version`.
+2. Construire la carte avec `base.grid`, puis placer portes, mobilier et lumières.
+3. Appliquer les couches connues et ignorer les autres, ainsi que les champs et types inconnus.
+
+## Versions
+Un ajout (champ, type d'objet, rôle…) garde le même numéro de `version`. Il n'augmente que si un lecteur existant ne peut plus lire le fichier.

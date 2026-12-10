@@ -7,6 +7,7 @@ Tous les visuels sont produits par le code.
 - [Installation](Installation) : compiler et lancer l'application
 - [Guide d'utilisation](Guide-utilisation) : le menu, la carte et les raccourcis
 - [Graines](Graines) : retrouver ou partager un donjon
+- [Format JSON](Format-JSON) : importer un donjon dans un jeu ou un autre générateur
 
 ## Comprendre
 - [Génération](Generation) : algorithmes, salles, couloirs, portes et mobilier

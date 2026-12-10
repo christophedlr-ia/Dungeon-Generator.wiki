@@ -4,6 +4,7 @@
 - [Installation](Installation)
 - [Guide d'utilisation](Guide-utilisation)
 - [Graines](Graines)
+- [Format JSON](Format-JSON)
 
 **Comprendre**
 - [Génération](Generation)
