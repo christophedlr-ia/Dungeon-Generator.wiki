@@ -62,6 +62,24 @@ C'est l'agrégation limitée par diffusion (*diffusion-limited aggregation*, DLA
 
 Les salles se placent au cœur de l'amas, puis au bout des branches, puis ailleurs ; de plus petites comblent ensuite les vides. Environ 60 % sont des grottes, elles-mêmes formées par agrégation, à l'échelle de la case. Chaque salle rejoint sa voisine en remontant sa branche, et les branches restantes deviennent des culs-de-sac. Donne des galeries naturelles et ramifiées, sans portes.
 
+### Grammaire générative (`G`)
+Le donjon est une phrase dont chaque mot est une salle. On part d'une suite de quartiers `Q`, d'une antichambre `A` et du trône `b`, par exemple `QQQAb`. Chaque majuscule est remplacée par une règle tirée au hasard, jusqu'à ce qu'il n'en reste plus ; les crochets entourent une branche.
+
+| Symbole | Se réécrit en |
+|---|---|
+| `Q` quartier | `F`, `N`, `S`, `W` ou `M` |
+| `F` forteresse | `g[X]h[g]`, `gh[t]g` ou `h[g][X]g` |
+| `N` nécropole | `c[o]c[X]`, `h[c][c]o` ou `c[ct]c` |
+| `S` sanctuaire | `h[l]r[X]`, `l[rt]h` ou `r[l][l]h` |
+| `W` quartier englouti | `f[X]h[f]`, `h[ft]f` ou `f[o]f` |
+| `M` mine | `n[n]n[X]`, `n[nt]n` ou `n[o][n]n` |
+| `X` annexe | `h`, `g`, `o` ou `n` |
+| `A` antichambre | `g`, `r` ou `gh` |
+
+Les minuscules sont les salles : `g` garde, `h` grande salle, `c` crypte, `o` ossuaire, `l` bibliothèque, `r` chambre rituelle, `f` salle engloutie, `n` grotte, `t` trésor, `b` trône. Chacune a ses propres formes et dimensions.
+
+L'entrée est posée sur un côté de la carte, puis le chemin principal jusqu'au trône, puis les branches. Chaque salle se place près de celle qui la précède dans la phrase, ou d'une voisine si la place manque. D'autres quartiers s'ajoutent ensuite tant que le donjon est trop petit. Contrairement au L-système, qui dessine une plante, la grammaire donne un sens aux salles : les rôles viennent d'elle, et non de l'étape 5. Les boucles ne créent jamais de raccourci vers le trône ou un trésor.
+
 ### Formes
 Rectangle, octogone, ellipse, losange, croix, équerre, té, anneau, composite, caverne, polygone (Voronoï seulement) et irrégulière (marche aléatoire seulement). Le tirage dépend de la place disponible : un anneau demande au moins 9 cases de côté. Seule la plus grande partie connexe est gardée ; en dessous de 14 cases, la salle redevient un rectangle.
 
@@ -84,6 +102,8 @@ Hors labyrinthe, un couloir fait 1 case de large (45 %), 2 (35 %) ou 3 (20 %). D
 Une porte n'est posée qu'à l'entrée d'une salle bâtie, si l'ouverture fait au plus 3 cases entre deux murs. 80 % des ouvertures valides en reçoivent une, dont un quart de grilles en fer.
 
 ## 5. Donner un rôle aux salles
+Avec la grammaire générative, les rôles sont déjà connus. Pour les autres algorithmes :
+
 - **Entrée** : la salle la plus éloignée, à pied, d'une salle tirée au hasard.
 - **Salle du trône maudit** : loin de l'entrée, en favorisant les grandes salles.
 - **Trésor** : dans les culs-de-sac ; à défaut, dans la salle la moins reliée. Plus le donjon est grand, plus il peut y en avoir.

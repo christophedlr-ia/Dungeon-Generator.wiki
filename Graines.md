@@ -23,6 +23,7 @@ BM-K7RM2QXD
 | `W` | Fonction d'onde | | | | |
 | `S` | L-système | | | | |
 | `A` | Agrégation (DLA) | | | | |
+| `G` | Grammaire générative | | | | |
 
 Le code complet suffit donc à retrouver un donjon, quels que soient les réglages en cours.
 
