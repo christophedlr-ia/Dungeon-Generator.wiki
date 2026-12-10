@@ -57,6 +57,11 @@ Trois espèces existent, une par donjon : le buisson (branches face à face), la
 
 Le texte est ensuite dessiné à partir d'une salle centrale. Toutes les branches poussent en même temps, pour qu'aucune ne prenne la place des autres. Le tronc a de grandes salles et des couloirs de 3 cases, les branches des couloirs de 2 et les rameaux de 1. Une branche bloquée s'arrête, et de nouvelles pousses partent des salles existantes tant que le donjon est trop petit.
 
+### Agrégation (`A`)
+C'est l'agrégation limitée par diffusion (*diffusion-limited aggregation*, DLA), qui imite la croissance du corail ou du givre. Une première particule est figée au centre d'une grille lâche (un point toutes les 4 cases). D'autres apparaissent au hasard, errent, et se figent dès qu'elles touchent l'amas, jusqu'à en occuper 40 %. Les pointes attrapent plus de particules que les creux, d'où un réseau de branches.
+
+Les salles se placent au cœur de l'amas, puis au bout des branches, puis ailleurs ; de plus petites comblent ensuite les vides. Environ 60 % sont des grottes, elles-mêmes formées par agrégation, à l'échelle de la case. Chaque salle rejoint sa voisine en remontant sa branche, et les branches restantes deviennent des culs-de-sac. Donne des galeries naturelles et ramifiées, sans portes.
+
 ### Formes
 Rectangle, octogone, ellipse, losange, croix, équerre, té, anneau, composite, caverne, polygone (Voronoï seulement) et irrégulière (marche aléatoire seulement). Le tirage dépend de la place disponible : un anneau demande au moins 9 cases de côté. Seule la plus grande partie connexe est gardée ; en dessous de 14 cases, la salle redevient un rectangle.
 
@@ -64,7 +69,7 @@ Rectangle, octogone, ellipse, losange, croix, équerre, té, anneau, composite, 
 Un arbre obligerait à revenir sans cesse sur ses pas. Quelques liaisons entre salles proches sont donc ajoutées, au plus une pour cinq salles (et au moins une tentée).
 
 ## 3. Creuser les couloirs
-Chaque liaison suit le chemin le moins coûteux (Dijkstra) d'un centre de salle à l'autre. Avec la marche aléatoire et le L-système, cela ne concerne que les boucles ; avec la fonction d'onde, que les boucles et les parties isolées. Les coûts façonnent le tracé :
+Chaque liaison suit le chemin le moins coûteux (Dijkstra) d'un centre de salle à l'autre. Avec la marche aléatoire, le L-système et l'agrégation, cela ne concerne que les boucles ; avec la fonction d'onde, que les boucles et les parties isolées. Les coûts façonnent le tracé :
 
 | Situation | Effet |
 |---|---|
@@ -73,7 +78,7 @@ Chaque liaison suit le chemin le moins coûteux (Dijkstra) d'un centre de salle 
 | Salle tierce | Très cher : on ne la traverse qu'en dernier recours |
 | Virage | Cher, donc des couloirs droits, sauf s'ils sont sinueux |
 
-Hors labyrinthe, un couloir fait 1 case de large (45 %), 2 (35 %) ou 3 (20 %). Dans les cavernes, le bruit de Perlin et la marche aléatoire, ils sont sinueux ; ailleurs, un quart le sont.
+Hors labyrinthe, un couloir fait 1 case de large (45 %), 2 (35 %) ou 3 (20 %). Dans les cavernes, le bruit de Perlin, l'agrégation et la marche aléatoire, ils sont sinueux ; ailleurs, un quart le sont.
 
 ## 4. Poser les portes
 Une porte n'est posée qu'à l'entrée d'une salle bâtie, si l'ouverture fait au plus 3 cases entre deux murs. 80 % des ouvertures valides en reçoivent une, dont un quart de grilles en fer.

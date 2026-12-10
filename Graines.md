@@ -22,6 +22,7 @@ BM-K7RM2QXD
 | `N` | Bruit de Perlin | | | | |
 | `W` | Fonction d'onde | | | | |
 | `S` | L-système | | | | |
+| `A` | Agrégation (DLA) | | | | |
 
 Le code complet suffit donc à retrouver un donjon, quels que soient les réglages en cours.
 
