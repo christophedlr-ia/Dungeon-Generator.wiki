@@ -26,6 +26,7 @@ BM-K7RM2QXD
 | `G` | Grammaire générative | | | | |
 | `X` | Bruit de Simplex | | | | |
 | `T` | Backtracking récursif | | | | |
+| `Q` | Diamond-Square | | | | |
 
 Le code complet suffit donc à retrouver un donjon, quels que soient les réglages en cours.
 

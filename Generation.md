@@ -93,6 +93,16 @@ C'est l'autre grand algorithme de labyrinthe. Il avance d'une case à l'autre da
 
 Les salles, les liaisons et la largeur des passages suivent les mêmes règles que pour le [labyrinthe de Prim](#labyrinthe-de-prim-l) ; seul le dédale change. Prim progresse dans toutes les directions à la fois et laisse beaucoup de petits culs-de-sac. Le backtracking suit un chemin aussi loin que possible : il donne de longs couloirs tortueux, avec moins d'embranchements, où une erreur coûte un long détour.
 
+### Diamond-Square (`Q`)
+Cet algorithme fabrique un terrain fractal. On part d'une grille de hauteurs tirées au hasard, avec un point toutes les 16 cases, puis on comble les trous en divisant chaque fois l'écart par deux :
+
+1. **Étape du diamant :** le centre de chaque carré prend la moyenne de ses quatre coins, plus un écart aléatoire.
+2. **Étape du carré :** le milieu de chaque côté prend la moyenne de ses voisins, plus un écart aléatoire.
+
+L'écart aléatoire diminue à chaque tour : les premiers dessinent les collines, les derniers les détails.
+
+Les vallées (le tiers le plus bas) deviennent des grottes, et leurs fonds des lacs dans environ 60 % d'entre elles. Une vallée de plus de 130 cases est rabotée par le haut jusqu'à se séparer en grottes plus petites. Les salles bâties cherchent d'abord les plateaux, puis se contentent des pentes. Le tout est relié par un arbre couvrant minimal : galeries naturelles d'une grotte à l'autre, couloirs et portes pour les salles bâties.
+
 ### Formes
 Rectangle, octogone, ellipse, losange, croix, équerre, té, anneau, composite, caverne, polygone (Voronoï seulement) et irrégulière (marche aléatoire seulement). Le tirage dépend de la place disponible : un anneau demande au moins 9 cases de côté. Seule la plus grande partie connexe est gardée ; en dessous de 14 cases, la salle redevient un rectangle.
 
