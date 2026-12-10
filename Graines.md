@@ -21,6 +21,7 @@ BM-K7RM2QXD
 | `L` | Labyrinthe de Prim | | | | |
 | `N` | Bruit de Perlin | | | | |
 | `W` | Fonction d'onde | | | | |
+| `S` | L-système | | | | |
 
 Le code complet suffit donc à retrouver un donjon, quels que soient les réglages en cours.
 

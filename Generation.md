@@ -43,6 +43,20 @@ Au départ, chaque emplacement peut encore devenir n'importe quelle tuile. On ch
 
 Comme les tuiles ne connaissent que leurs voisines, on tire à nouveau la carte (40 fois au plus) s'il y a trop peu de salles ou si l'une dépasse 10 tuiles. Les couloirs en boucle qui ne mènent à aucune salle sont rebouchés, et les parties restées isolées sont reliées au plus court. Donne un plan dense, aux grandes salles en L, en U ou en escalier.
 
+### L-système (`S`)
+Un L-système décrit la croissance d'une plante par réécriture d'un texte. On part de quelques bourgeons `A`, et chacun est remplacé, cinq fois de suite, par une règle tirée au hasard, par exemple `FR[+A][-A]FRA` :
+
+| Symbole | Sens |
+|---|---|
+| `F` | avancer de 5 à 8 cases |
+| `R` | placer une salle, si la place est libre |
+| `+` `-` | tourner à droite, à gauche |
+| `[` `]` | commencer, finir une branche |
+
+Trois espèces existent, une par donjon : le buisson (branches face à face), la fougère (branches alternées) et la ronce (tiges sinueuses).
+
+Le texte est ensuite dessiné à partir d'une salle centrale. Toutes les branches poussent en même temps, pour qu'aucune ne prenne la place des autres. Le tronc a de grandes salles et des couloirs de 3 cases, les branches des couloirs de 2 et les rameaux de 1. Une branche bloquée s'arrête, et de nouvelles pousses partent des salles existantes tant que le donjon est trop petit.
+
 ### Formes
 Rectangle, octogone, ellipse, losange, croix, équerre, té, anneau, composite, caverne, polygone (Voronoï seulement) et irrégulière (marche aléatoire seulement). Le tirage dépend de la place disponible : un anneau demande au moins 9 cases de côté. Seule la plus grande partie connexe est gardée ; en dessous de 14 cases, la salle redevient un rectangle.
 
@@ -50,7 +64,7 @@ Rectangle, octogone, ellipse, losange, croix, équerre, té, anneau, composite, 
 Un arbre obligerait à revenir sans cesse sur ses pas. Quelques liaisons entre salles proches sont donc ajoutées, au plus une pour cinq salles (et au moins une tentée).
 
 ## 3. Creuser les couloirs
-Chaque liaison suit le chemin le moins coûteux (Dijkstra) d'un centre de salle à l'autre. Avec la marche aléatoire, cela ne concerne que les boucles ; avec la fonction d'onde, que les boucles et les parties isolées. Les coûts façonnent le tracé :
+Chaque liaison suit le chemin le moins coûteux (Dijkstra) d'un centre de salle à l'autre. Avec la marche aléatoire et le L-système, cela ne concerne que les boucles ; avec la fonction d'onde, que les boucles et les parties isolées. Les coûts façonnent le tracé :
 
 | Situation | Effet |
 |---|---|
