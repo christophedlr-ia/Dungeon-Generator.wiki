@@ -8,6 +8,8 @@
 | **Invoquer la graine** | Génère le donjon de la graine saisie (une graine vide en tire une au hasard). |
 | **Copier la graine** | Place le code du donjon affiché dans le presse-papiers. |
 | **Nouveau donjon** | Tire une nouvelle graine, avec l'algorithme et la taille en cours. |
+| **Ajouter une portion** | Génère une portion de donjon à placer soi-même : voir [ci-dessous](#construire-portion-par-portion). |
+| **Carte vierge** | Part d'une carte sans rien, de la taille en cours. |
 | **Algorithme**, **Taille** | Régénèrent aussitôt, avec le même texte de graine. |
 | **Hybride** | Mélange plusieurs algorithmes : voir [ci-dessous](#donjons-hybrides). |
 | **Registre** | Dimensions de la carte, nombre de salles, de formes, de couloirs (par largeur), de portes et de trésors. |
@@ -29,6 +31,33 @@ La lettre `P`, `M` ou `G` sur le bouton rappelle la taille choisie. Il reste tou
 
 La **taille globale** n'est pas une limite : la carte s'agrandit autant qu'il le faut. Elle ne fait que resserrer ou agrandir un peu chaque plan ([détails](Generation#donjons-hybrides)).
 
+## Construire portion par portion
+**Ajouter une portion** (ou `P`) ouvre une fenêtre :
+
+| Réglage | Effet |
+|---|---|
+| **Algorithme** | Un seul par portion |
+| **Taille** | Petite, moyenne ou grande |
+| **Salles** | Nombre souhaité, approché au mieux, ou automatique. Absent pour Cavernes, Bruit de Perlin, Bruit de Simplex, Diamond-Square et Fonction d'onde. |
+| **Relancer** | Tire une autre portion avec les mêmes réglages |
+| **Placer sur la carte** | Valide la portion |
+
+L'aperçu se zoome à la molette et se déplace en glissant.
+
+La portion validée suit ensuite la souris, dorée si elle peut être posée, rouge sinon :
+
+| Commande | Effet |
+|---|---|
+| Clic gauche | Placer la portion |
+| Clic droit (glisser), molette | Déplacer la carte, zoomer |
+| `Échap` | Abandonner |
+
+La carte s'agrandit du côté qu'il faut. Rien n'est relié automatiquement : une portion garde toujours au moins un mur entre elle et le reste.
+
+Une portion ne reçoit une entrée ou une salle du trône que si la carte n'en a pas encore.
+
+`Ctrl+Z` retire la portion en une fois, `Ctrl+Y` la remet. Après un nouveau donjon lancé par erreur, `Ctrl+Z` ramène aussi la carte construite à la main.
+
 ## Raccourcis
 
 | Commande | Effet |
@@ -36,12 +65,14 @@ La **taille globale** n'est pas une limite : la carte s'agrandit autant qu'il le
 | Molette | Zoom autour du curseur |
 | Glisser | Déplacer la carte |
 | `N` | Nouveau donjon |
+| `P` | Ajouter une portion |
+| `Ctrl+Z`, `Ctrl+Y` | Annuler, rétablir |
 | `E` | Exporter en JSON |
 | `R` | Recentrer |
 | `F11` | Plein écran |
 | `Ctrl+A`, `Ctrl+C`, `Ctrl+V` | Dans le champ : tout sélectionner, copier, coller |
 
-Les raccourcis `N`, `E`, `R` et `F11` sont inactifs pendant la saisie d'une graine.
+Les raccourcis `N`, `P`, `E`, `R`, `F11`, `Ctrl+Z` et `Ctrl+Y` sont inactifs pendant la saisie d'une graine.
 
 ## Limite connue
 Sur un grand donjon vu en entier, certains noms de salles se chevauchent : il suffit de zoomer.

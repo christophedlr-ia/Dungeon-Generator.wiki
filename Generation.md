@@ -148,6 +148,11 @@ Le mobilier dépend du rôle et laisse libres les cases du tracé des couloirs. 
 
 Des détails (toiles d'araignée, os, gravats, sang) sont enfin semés un peu partout.
 
+## Portions
+Une [portion](Guide-utilisation#construire-portion-par-portion) suit les étapes 1 à 6 avec un seul algorithme, puis elle est rognée à 5 cases de roche autour du sol. Quand un nombre de salles est demandé, le plan est tiré jusqu'à douze fois, sur une surface qui grandit de 20 % au plus s'il manque des salles ; le plus proche est gardé.
+
+La placer copie ses cases dans la carte, agrandie au besoin, sans rien creuser d'autre. Les salles déjà là gardent leur `id`.
+
 ## Donjons hybrides
 Un hybride mélange plusieurs algorithmes, chacun avec sa taille.
 

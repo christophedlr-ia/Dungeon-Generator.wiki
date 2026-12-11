@@ -46,8 +46,8 @@ L'origine est en haut à gauche, `x` va vers la droite et `y` vers le bas. L'uni
 | Champ | Contenu |
 |---|---|
 | `generator`, `name` | Générateur et version ; nom du donjon |
-| `seed` | Graine : `code` complet, `algorithm` (plusieurs, séparés par `+`, pour un hybride), `size`, `text` |
-| `entrance`, `boss` | Salle et case de l'entrée (le point de départ) et de la salle du trône |
+| `seed` | Graine : `code` complet, `algorithm` (plusieurs, séparés par `+`, pour un hybride), `size`, `text` ; voir [Cartes faites à la main](#cartes-faites-à-la-main) |
+| `entrance`, `boss` | Salle et case de l'entrée (le point de départ) et de la salle du trône ; `null` s'il n'y en a pas |
 | `grid` | La carte, case par case |
 | `rooms`, `corridors`, `doors` | Salles, couloirs et portes |
 
@@ -64,9 +64,14 @@ La base se limite à la structure du donjon. Le mobilier, la décoration et les 
 | `:` | `corridor` : sol de couloir | oui |
 | `~` | `water` : eau peu profonde | oui |
 
-Toutes les cases praticables sont reliées entre elles. `rooms[y][x]` donne l'`id` de la salle, ou `-1`.
+Toutes les cases praticables sont reliées entre elles, sauf sur une [carte faite à la main](#cartes-faites-à-la-main). `rooms[y][x]` donne l'`id` de la salle, ou `-1`.
 
 `smoothness`, facultatif, décrit l'aspect des murs autour de chaque case, un caractère par case : `0` droits, `1` arrondis, `2` grotte naturelle.
+
+### Cartes faites à la main
+Une carte peut contenir des portions [placées par l'utilisateur](Guide-utilisation#construire-portion-par-portion) :
+- sa graine ne suffit plus à la refaire : `code` finit par `*` (`BM-ABC*`) et `algorithm` par `+manual`. Partie d'une carte vierge, elle a pour `code` `MANUEL` et pour `algorithm` `manual` ;
+- les portions ne sont pas reliées entre elles : certaines salles peuvent être inaccessibles depuis l'entrée.
 
 ### `rooms`
 `id`, `role`, `label` (nom français), `shape`, `bounds`, `center` (case de sol la plus proche du milieu) et `area` (nombre de cases). Une salle peut aussi avoir `key` et `name`, l'identifiant et le nom choisis par l'utilisateur.

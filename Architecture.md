@@ -7,7 +7,7 @@
 | `src/app` | Fenêtre du générateur et enchaînement des générations |
 | `tests` | Tests de la génération |
 
-Dans `src/gen`, `Hybrid.cpp` assemble les donjons hybrides et `Generator.cpp` enchaîne les étapes déclarées dans `Steps.hpp` : `Layout.cpp` (salles), `Corridors.cpp` (couloirs et portes), `Furnish.cpp` (rôles, mobilier et nom).
+Dans `src/gen`, `Hybrid.cpp` assemble les donjons hybrides, `Portion.cpp` génère et place les portions, et `Generator.cpp` enchaîne les étapes déclarées dans `Steps.hpp` : `Layout.cpp` (salles), `Corridors.cpp` (couloirs et portes), `Furnish.cpp` (rôles, mobilier et nom).
 
 ## Bibliothèques
 Le socle commun aux éditeurs à venir se trouve dans `libs`. Chaque bibliothèque a ses tests et son `README`, se compile seule, et sera déplacée dans son propre dépôt une fois stabilisée.
@@ -18,12 +18,14 @@ Le socle commun aux éditeurs à venir se trouve dans `libs`. Chaque bibliothèq
 | [`algo`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/algo) | Algorithmes de génération, utilisables hors des donjons | `core` |
 | [`map`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/map) | Carte, [format JSON](Format-JSON), couches et anomalies | `core` |
 | [`render`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/render) | [Affichage de la carte](Rendu) | `map`, SFML |
-| [`ui`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/ui) | Fenêtre, menu et document modifiable, base commune des éditeurs | `render` |
+| [`ui`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/ui) | Fenêtre, menu, boîtes de dialogue et document modifiable, base commune des éditeurs | `render` |
 
 L'interface est en français ; le code, les commentaires et les commits sont en anglais.
 
 ## Génération en arrière-plan
 `Application::request()` enregistre la demande. La génération et le dessin tournent dans un `std::async` pendant que la carte se voile ; seul l'envoi à la carte graphique se fait dans le fil principal. Si une nouvelle demande arrive entre-temps, le résultat devenu inutile est jeté.
+
+Placer une portion, annuler et rétablir passent par le même chemin, mais sans voile : l'ancienne carte reste affichée jusqu'à ce que la nouvelle soit prête.
 
 ## Tests
 Le test génère 1 295 donjons et vérifie pour chacun que :
@@ -33,7 +35,9 @@ Le test génère 1 295 donjons et vérifie pour chacun que :
 
 Il vérifie aussi environ 350 donjons hybrides, dont toutes les paires d'algorithmes. Pour une partie des donjons, il relit le JSON exporté.
 
-Enfin, il vérifie que toutes les formes et toutes les largeurs de couloir apparaissent. Chaque bibliothèque a ses propres tests. Pour voir un plan en texte :
+Un second test vérifie plus de mille portions : d'un seul tenant, avec le bon nombre de salles, et placées sans rien perdre ni relier.
+
+Enfin, le premier vérifie que toutes les formes et toutes les largeurs de couloir apparaissent. Chaque bibliothèque a ses propres tests. Pour voir un plan en texte :
 
 ```sh
 ./build/generator-test --show BM-ABC
