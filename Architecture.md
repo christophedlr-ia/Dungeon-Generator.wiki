@@ -7,7 +7,7 @@
 | `src/app` | Fenêtre du générateur et enchaînement des générations |
 | `tests` | Tests de la génération |
 
-Dans `src/gen`, `Hybrid.cpp` assemble les donjons hybrides, `Portion.cpp` génère les portions et les place, `Element.cpp` dessine les salles et les couloirs sur mesure, et `Generator.cpp` enchaîne les étapes déclarées dans `Steps.hpp` : `Layout.cpp` (salles), `Corridors.cpp` (couloirs et portes), `Furnish.cpp` (rôles, mobilier et nom).
+Dans `src/gen`, `Hybrid.cpp` assemble les donjons hybrides, `Portion.cpp` génère les portions et les place, `Element.cpp` dessine les salles et les couloirs sur mesure, `Edit.cpp` applique les outils de retouche (tracés, sélections, portes) et range le décor des cases touchées, et `Generator.cpp` enchaîne les étapes déclarées dans `Steps.hpp` : `Layout.cpp` (salles), `Corridors.cpp` (couloirs et portes), `Furnish.cpp` (rôles, mobilier et nom).
 
 ## Bibliothèques
 Le socle commun aux éditeurs à venir se trouve dans `libs`. Chaque bibliothèque a ses tests et son `README`, se compile seule, et sera déplacée dans son propre dépôt une fois stabilisée.
@@ -16,9 +16,9 @@ Le socle commun aux éditeurs à venir se trouve dans `libs`. Chaque bibliothèq
 |---|---|---|
 | [`core`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/core) | Points, grilles, nombres aléatoires | |
 | [`algo`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/algo) | Algorithmes de génération, utilisables hors des donjons | `core` |
-| [`map`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/map) | Carte, [format JSON](Format-JSON), couches et anomalies | `core` |
+| [`map`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/map) | Carte, [format JSON](Format-JSON), couches, retouches de la structure et anomalies | `core` |
 | [`render`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/render) | [Affichage de la carte](Rendu) | `map`, SFML |
-| [`ui`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/ui) | Fenêtre, menu, boîtes de dialogue et document modifiable, base commune des éditeurs | `render` |
+| [`ui`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/ui) | Fenêtre, menu, boîtes de dialogue, barre d'outils, tracé à la souris et document modifiable, base commune des éditeurs | `render` |
 
 L'interface est en français ; le code, les commentaires et les commits sont en anglais.
 
@@ -29,6 +29,11 @@ Placer une portion, annuler et rétablir passent par le même chemin, mais sans 
 
 Les trois fenêtres d'ajout (`src/ui`) dérivent de `ElementDialog`, qui gère l'aperçu et la validation ; ce qu'elles produisent est placé de la même façon.
 
+## Retouches
+`StructureEditor` (`src/app`) gère la barre d'outils, l'aperçu et les anomalies. Chaque retouche passe par `Application`, qui la garde pour l'annulation avec la zone touchée. Elle s'applique directement, sans arrière-plan : seules les cases de cette zone sont redessinées (`Scene::refresh`) et ré-éclairées (`LightMap::refresh`), en quelques millisecondes même sur une grande carte, contre près de deux secondes pour tout redessiner.
+
+Dans `libs/map`, `Edit.hpp` modifie les cases (`setFloor`, `setRock`, `removeWall`, `openingAt`), les portes (`addDoor`, `fitDoor`) et agrandit la carte (`growToHold`). `tidy` met ensuite à jour ce qui découle des cases (salles, tracés des couloirs) sans rien relier ni créer. `findMapAnomalies` relève les incohérences, que l'éditeur affiche sans les corriger.
+
 ## Tests
 Le test génère 1 295 donjons et vérifie pour chacun que :
 - le code de la graine redonne le même donjon ;
@@ -38,6 +43,8 @@ Le test génère 1 295 donjons et vérifie pour chacun que :
 Il vérifie aussi environ 350 donjons hybrides, dont toutes les paires d'algorithmes. Pour une partie des donjons, il relit le JSON exporté.
 
 Un second test vérifie plus de mille portions : d'un seul tenant, avec le bon nombre de salles, et placées sans rien perdre ni relier. Il vérifie aussi les salles et les couloirs sur mesure, dans toutes leurs formes.
+
+Un troisième test applique chaque outil de retouche à des donjons de tous les algorithmes et à des cartes vierges : identifiants fixes et jamais redonnés, agrandissement, export relu à l'identique, anomalies signalées.
 
 Enfin, le premier vérifie que toutes les formes et toutes les largeurs de couloir apparaissent. Chaque bibliothèque a ses propres tests. Pour voir un plan en texte :
 

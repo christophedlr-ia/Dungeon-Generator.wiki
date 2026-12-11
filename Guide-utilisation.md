@@ -10,7 +10,7 @@
 | **Nouveau donjon** | Tire une nouvelle graine, avec l'algorithme et la taille en cours. |
 | **+ Portion** | Génère une portion de donjon à placer soi-même : voir [ci-dessous](#construire-portion-par-portion). |
 | **+ Salle**, **+ Couloir** | Ajoute une salle ou un couloir sur mesure : voir [ci-dessous](#salles-et-couloirs-sur-mesure). |
-| **Carte vierge** | Part d'une carte sans rien, de la taille en cours. |
+| **Carte vierge** | Part d'une carte sans rien, de la taille en cours, à remplir [à la main](#retoucher-la-carte-à-la-main) ou par portions. |
 | **Algorithme**, **Taille** | Régénèrent aussitôt, avec le même texte de graine. |
 | **Hybride** | Mélange plusieurs algorithmes : voir [ci-dessous](#donjons-hybrides). |
 | **Registre** | Dimensions de la carte, nombre de salles, de formes, de couloirs (par largeur), de portes et de trésors. |
@@ -73,6 +73,45 @@ Une portion ne reçoit une entrée ou une salle du trône que si la carte n'en a
 
 Un couloir peut ne mener nulle part. S'il touche une salle ou un autre couloir, il s'ouvre dessus : c'est ainsi que l'on relie soi-même les éléments. Aucune porte n'est ajoutée, et deux salles gardent toujours un mur entre elles.
 
+## Retoucher la carte à la main
+La barre en haut de la carte donne cinq modes d'édition, aussi accessibles par les touches `1` à `5` ; `0` revient à la navigation. Les chiffres se lisent par leur place sur le clavier : sur un clavier AZERTY, inutile d'appuyer sur `Maj`.
+
+| Mode | Outils |
+|---|---|
+| `1` Sols | Sol de salle (rejoint la salle touchée, sinon en crée une), sol de couloir (chaque tracé devient un couloir), effacer |
+| `2` Murs | Ajouter un mur, retirer un mur (il devient le sol voisin), ouvrir un passage à travers un mur de 3 cases au plus |
+| `3` Portes | Porte en bois ou en fer (elle s'ajuste au passage), retirer, modifier : matière, sens, largeur |
+| `4` Nature | Inonder, assécher, murs taillés, arrondis ou naturels |
+| `5` Sélection | Un rectangle à effacer, à remplir de sol de salle ou de couloir, à transformer en nouvelle salle, à inonder… et le rôle de la salle sélectionnée |
+
+| Commande | Effet |
+|---|---|
+| Clic gauche maintenu | Dessiner plusieurs cases d'un coup ; le tracé compte pour une seule retouche |
+| Clic droit (glisser), molette | Déplacer la carte, zoomer, comme hors édition |
+| `Tab` | Outil suivant du mode |
+| `Suppr` | Effacer la sélection, ou retirer la porte en cours de modification |
+| `Échap` | Abandonner le tracé, la sélection ou la porte, puis quitter le mode |
+
+Chaque outil montre ce qu'il va faire avant d'agir. Construire au-delà des bords agrandit la carte, sans que la vue bouge. Toutes les retouches s'annulent avec `Ctrl+Z` ; seules les cases touchées sont redessinées et ré-éclairées. En mode édition, la carte est un peu plus éclairée, pour que les zones sans torche restent visibles.
+
+### Les murs
+Un mur n'est pas enregistré à part : c'est une case de roche qui touche un sol, même par un coin. Ajouter un mur rend donc un sol à la roche, et en retirer un en fait un sol. Ouvrir un passage creuse tout droit à travers le mur jusqu'au sol d'en face : le passage fait partie de la salle si elle est des deux côtés, sinon c'est un couloir. Murs et sols ne peuvent ainsi jamais se contredire. Il n'existe pas de mur « mince » entre deux cases de sol voisines.
+
+### Anomalies
+Rien n'est relié ni corrigé à votre place : salles condamnées, passages secrets, impasses et zones isolées sont permis. Ce qui semble incohérent est encadré de rouge et expliqué au survol, ou dans la ligne d'édition de la porte :
+
+| Anomalie | Cause |
+|---|---|
+| Salle coupée | Une salle est coupée en plusieurs morceaux sans passage entre eux |
+| Case égarée | Une case de salle n'appartient à aucune salle, ou une case de couloir à une salle |
+| Porte dans la roche | Une porte est en tout ou partie dans la roche |
+| Porte ouverte | Une porte ne ferme aucun passage : un sol la borde au lieu d'un mur |
+| Portes superposées | Deux portes se chevauchent |
+| Couloir interrompu | Le tracé d'un couloir est coupé, ou passe dans la roche |
+| Salle disparue | Un couloir mène à une salle qui n'existe plus |
+
+Le compteur de la barre donne leur nombre ; un clic dessus masque ou montre les cadres. Elles n'empêchent pas d'exporter.
+
 ## Raccourcis
 
 | Commande | Effet |
@@ -81,13 +120,15 @@ Un couloir peut ne mener nulle part. S'il touche une salle ou un autre couloir, 
 | Glisser | Déplacer la carte |
 | `N` | Nouveau donjon |
 | `P`, `S`, `C` | Ajouter une portion, une salle, un couloir |
+| `1` à `5`, `0` | Mode d'édition : sols, murs, portes, nature, sélection ; navigation |
+| `Tab`, `Suppr` | En édition : outil suivant ; effacer la sélection |
 | `Ctrl+Z`, `Ctrl+Y` | Annuler, rétablir |
 | `E` | Exporter en JSON |
 | `R` | Recentrer |
 | `F11` | Plein écran |
 | `Ctrl+A`, `Ctrl+C`, `Ctrl+V` | Dans le champ : tout sélectionner, copier, coller |
 
-Les raccourcis `N`, `P`, `S`, `C`, `E`, `R`, `F11`, `Ctrl+Z` et `Ctrl+Y` sont inactifs pendant la saisie d'une graine.
+Les raccourcis `N`, `P`, `S`, `C`, `E`, `R`, `F11`, `Ctrl+Z`, `Ctrl+Y` et ceux de l'édition sont inactifs pendant la saisie d'une graine.
 
 ## Limite connue
 Sur un grand donjon vu en entier, certains noms de salles se chevauchent : il suffit de zoomer.

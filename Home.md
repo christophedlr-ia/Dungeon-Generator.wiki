@@ -5,7 +5,7 @@ Tous les visuels sont produits par le code.
 
 ## Utiliser
 - [Installation](Installation) : compiler et lancer l'application
-- [Guide d'utilisation](Guide-utilisation) : le menu, la carte et les raccourcis
+- [Guide d'utilisation](Guide-utilisation) : le menu, la carte, les retouches à la main et les raccourcis
 - [Graines](Graines) : retrouver ou partager un donjon
 - [Format JSON](Format-JSON) : importer un donjon dans un jeu ou un autre générateur
 

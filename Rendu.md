@@ -15,7 +15,7 @@ Le processeur prépare les images sur plusieurs fils d'exécution et sans bloque
 ## Assembler à l'écran
 À chaque image, la carte graphique superpose le sol, les portes et les objets, applique la lumière, puis ajoute ce qui brille de soi-même (cercle de runes, champignons, or). C'est le rôle de `Scene` (`dg::scene`).
 
-Une modification ne redessine que ce qu'elle concerne : déplacer un objet ne recalcule aucune image, déplacer une lumière ne recalcule que ses environs, et retoucher un mur ne redessine que les cases autour.
+Une modification ne redessine que ce qu'elle concerne : déplacer un objet ne recalcule aucune image, déplacer une lumière ne recalcule que ses environs, et retoucher un mur ne redessine que les cases autour. Une carte retouchée garde son dessin : les murs naturels restent tirés de la graine d'origine, sans l'`*` final. Les portes sont gardées en mémoire, et seules les portes nouvelles ou modifiées sont repeintes.
 
 ## Les animations
 `Effects` dessine par-dessus, à chaque image : flammes, halos, brume, braises et assombrissement des bords. Elles sont décoratives et ne dépendent pas de la graine.

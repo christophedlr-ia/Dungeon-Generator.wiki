@@ -62,16 +62,23 @@ La base se limite à la structure du donjon. Le mobilier, la décoration et les 
 | `#` | `wall` : roche au contact du sol | non |
 | `.` | `room` : sol de salle | oui |
 | `:` | `corridor` : sol de couloir | oui |
-| `~` | `water` : eau peu profonde | oui |
+| `~` | `water` : eau peu profonde, sur un sol de salle | oui |
+| `=` | `water` : eau peu profonde, sur un sol de couloir | oui |
+
+Le caractère `=` et sa légende, `{"type": "water", "walkable": true, "floor": "corridor"}`, n'apparaissent que dans les cartes qui ont un couloir inondé, ce qui n'arrive qu'en [retouchant la carte](Guide-utilisation#retoucher-la-carte-à-la-main). Le champ `floor` (`room` ou `corridor`) précise la nature du sol sous l'eau ; sans lui, l'eau est sur un sol de salle. Un lecteur qui ne connaît pas `floor` peut traiter `=` comme `~`.
+
+Les murs ne sont pas décrits à part : `#` est simplement de la roche qui touche un sol, même par un coin.
 
 Toutes les cases praticables sont reliées entre elles, sauf sur une [carte faite à la main](#cartes-faites-à-la-main). `rooms[y][x]` donne l'`id` de la salle, ou `-1`.
 
 `smoothness`, facultatif, décrit l'aspect des murs autour de chaque case, un caractère par case : `0` droits, `1` arrondis, `2` grotte naturelle.
 
 ### Cartes faites à la main
-Une carte peut contenir des éléments (portions, salles, couloirs) [placés par l'utilisateur](Guide-utilisation#construire-portion-par-portion) :
+Une carte peut contenir des éléments (portions, salles, couloirs) [placés par l'utilisateur](Guide-utilisation#construire-portion-par-portion), ou avoir été [retouchée case par case](Guide-utilisation#retoucher-la-carte-à-la-main) :
 - sa graine ne suffit plus à la refaire : `code` finit par `*` (`BM-ABC*`) et `algorithm` par `+manual`. Partie d'une carte vierge, elle a pour `code` `MANUEL` et pour `algorithm` `manual` ;
-- ces éléments ne sont pas forcément reliés au reste : certaines salles peuvent être inaccessibles depuis l'entrée.
+- ces éléments ne sont pas forcément reliés au reste : certaines salles peuvent être inaccessibles depuis l'entrée, et des couloirs ne mener nulle part ;
+- les `id` des salles, couloirs et portes peuvent avoir des trous : un `id` supprimé n'est jamais redonné. Seuls comptent leur unicité et leur stabilité ;
+- elle peut contenir des incohérences laissées par l'utilisateur, par exemple une porte qui ne ferme aucun passage ou une salle coupée en deux. L'éditeur les signale sans les corriger : un jeu doit les tolérer.
 
 ### `rooms`
 `id`, `role`, `label` (nom français), `shape`, `bounds`, `center` (case de sol la plus proche du milieu) et `area` (nombre de cases). Une salle peut aussi avoir `key` et `name`, l'identifiant et le nom choisis par l'utilisateur.
@@ -80,7 +87,7 @@ Une carte peut contenir des éléments (portions, salles, couloirs) [placés par
 - Formes : `rectangle`, `octagon`, `ellipse`, `diamond`, `cross`, `corner`, `tee`, `ring`, `composite`, `cave`, `polygon`, `ragged`.
 
 ### `corridors`
-`from` ou `to` vaut `null` quand ce bout ne mène à aucune salle connue. C'est le cas des couloirs [ajoutés à la main](Guide-utilisation#salles-et-couloirs-sur-mesure), même s'ils touchent une salle : seule `grid` dit alors où ils mènent. Un té ou une croix compte pour deux couloirs.
+`from` ou `to` vaut `null` quand ce bout ne mène à aucune salle connue. C'est le cas des couloirs [ajoutés sur mesure](Guide-utilisation#salles-et-couloirs-sur-mesure), même s'ils touchent une salle : seule `grid` dit alors où ils mènent. Un couloir [dessiné case par case](Guide-utilisation#retoucher-la-carte-à-la-main) a pour bouts la salle qu'il touche à chaque extrémité, s'il y en a une ; sa salle supprimée, le bout passe à `null`. Un té ou une croix compte pour deux couloirs.
 
 `id`, `from` et `to` (salles reliées), `width` et `path` (cases, du centre d'une salle à l'autre). Les passages secondaires d'un labyrinthe ne figurent que dans `grid`.
 
