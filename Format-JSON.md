@@ -69,9 +69,9 @@ Toutes les cases praticables sont reliées entre elles, sauf sur une [carte fait
 `smoothness`, facultatif, décrit l'aspect des murs autour de chaque case, un caractère par case : `0` droits, `1` arrondis, `2` grotte naturelle.
 
 ### Cartes faites à la main
-Une carte peut contenir des portions [placées par l'utilisateur](Guide-utilisation#construire-portion-par-portion) :
+Une carte peut contenir des éléments (portions, salles, couloirs) [placés par l'utilisateur](Guide-utilisation#construire-portion-par-portion) :
 - sa graine ne suffit plus à la refaire : `code` finit par `*` (`BM-ABC*`) et `algorithm` par `+manual`. Partie d'une carte vierge, elle a pour `code` `MANUEL` et pour `algorithm` `manual` ;
-- les portions ne sont pas reliées entre elles : certaines salles peuvent être inaccessibles depuis l'entrée.
+- ces éléments ne sont pas forcément reliés au reste : certaines salles peuvent être inaccessibles depuis l'entrée.
 
 ### `rooms`
 `id`, `role`, `label` (nom français), `shape`, `bounds`, `center` (case de sol la plus proche du milieu) et `area` (nombre de cases). Une salle peut aussi avoir `key` et `name`, l'identifiant et le nom choisis par l'utilisateur.
@@ -80,6 +80,8 @@ Une carte peut contenir des portions [placées par l'utilisateur](Guide-utilisat
 - Formes : `rectangle`, `octagon`, `ellipse`, `diamond`, `cross`, `corner`, `tee`, `ring`, `composite`, `cave`, `polygon`, `ragged`.
 
 ### `corridors`
+`from` ou `to` vaut `null` quand ce bout ne mène à aucune salle connue. C'est le cas des couloirs [ajoutés à la main](Guide-utilisation#salles-et-couloirs-sur-mesure), même s'ils touchent une salle : seule `grid` dit alors où ils mènent. Un té ou une croix compte pour deux couloirs.
+
 `id`, `from` et `to` (salles reliées), `width` et `path` (cases, du centre d'une salle à l'autre). Les passages secondaires d'un labyrinthe ne figurent que dans `grid`.
 
 ### `doors`

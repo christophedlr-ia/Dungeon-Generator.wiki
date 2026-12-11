@@ -7,7 +7,7 @@
 | `src/app` | Fenêtre du générateur et enchaînement des générations |
 | `tests` | Tests de la génération |
 
-Dans `src/gen`, `Hybrid.cpp` assemble les donjons hybrides, `Portion.cpp` génère et place les portions, et `Generator.cpp` enchaîne les étapes déclarées dans `Steps.hpp` : `Layout.cpp` (salles), `Corridors.cpp` (couloirs et portes), `Furnish.cpp` (rôles, mobilier et nom).
+Dans `src/gen`, `Hybrid.cpp` assemble les donjons hybrides, `Portion.cpp` génère les portions et les place, `Element.cpp` dessine les salles et les couloirs sur mesure, et `Generator.cpp` enchaîne les étapes déclarées dans `Steps.hpp` : `Layout.cpp` (salles), `Corridors.cpp` (couloirs et portes), `Furnish.cpp` (rôles, mobilier et nom).
 
 ## Bibliothèques
 Le socle commun aux éditeurs à venir se trouve dans `libs`. Chaque bibliothèque a ses tests et son `README`, se compile seule, et sera déplacée dans son propre dépôt une fois stabilisée.
@@ -27,6 +27,8 @@ L'interface est en français ; le code, les commentaires et les commits sont en 
 
 Placer une portion, annuler et rétablir passent par le même chemin, mais sans voile : l'ancienne carte reste affichée jusqu'à ce que la nouvelle soit prête.
 
+Les trois fenêtres d'ajout (`src/ui`) dérivent de `ElementDialog`, qui gère l'aperçu et la validation ; ce qu'elles produisent est placé de la même façon.
+
 ## Tests
 Le test génère 1 295 donjons et vérifie pour chacun que :
 - le code de la graine redonne le même donjon ;
@@ -35,7 +37,7 @@ Le test génère 1 295 donjons et vérifie pour chacun que :
 
 Il vérifie aussi environ 350 donjons hybrides, dont toutes les paires d'algorithmes. Pour une partie des donjons, il relit le JSON exporté.
 
-Un second test vérifie plus de mille portions : d'un seul tenant, avec le bon nombre de salles, et placées sans rien perdre ni relier.
+Un second test vérifie plus de mille portions : d'un seul tenant, avec le bon nombre de salles, et placées sans rien perdre ni relier. Il vérifie aussi les salles et les couloirs sur mesure, dans toutes leurs formes.
 
 Enfin, le premier vérifie que toutes les formes et toutes les largeurs de couloir apparaissent. Chaque bibliothèque a ses propres tests. Pour voir un plan en texte :
 

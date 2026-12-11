@@ -8,7 +8,8 @@
 | **Invoquer la graine** | Génère le donjon de la graine saisie (une graine vide en tire une au hasard). |
 | **Copier la graine** | Place le code du donjon affiché dans le presse-papiers. |
 | **Nouveau donjon** | Tire une nouvelle graine, avec l'algorithme et la taille en cours. |
-| **Ajouter une portion** | Génère une portion de donjon à placer soi-même : voir [ci-dessous](#construire-portion-par-portion). |
+| **+ Portion** | Génère une portion de donjon à placer soi-même : voir [ci-dessous](#construire-portion-par-portion). |
+| **+ Salle**, **+ Couloir** | Ajoute une salle ou un couloir sur mesure : voir [ci-dessous](#salles-et-couloirs-sur-mesure). |
 | **Carte vierge** | Part d'une carte sans rien, de la taille en cours. |
 | **Algorithme**, **Taille** | Régénèrent aussitôt, avec le même texte de graine. |
 | **Hybride** | Mélange plusieurs algorithmes : voir [ci-dessous](#donjons-hybrides). |
@@ -32,7 +33,7 @@ La lettre `P`, `M` ou `G` sur le bouton rappelle la taille choisie. Il reste tou
 La **taille globale** n'est pas une limite : la carte s'agrandit autant qu'il le faut. Elle ne fait que resserrer ou agrandir un peu chaque plan ([détails](Generation#donjons-hybrides)).
 
 ## Construire portion par portion
-**Ajouter une portion** (ou `P`) ouvre une fenêtre :
+**+ Portion** (ou `P`) ouvre une fenêtre :
 
 | Réglage | Effet |
 |---|---|
@@ -58,6 +59,20 @@ Une portion ne reçoit une entrée ou une salle du trône que si la carte n'en a
 
 `Ctrl+Z` retire la portion en une fois, `Ctrl+Y` la remet. Après un nouveau donjon lancé par erreur, `Ctrl+Z` ramène aussi la carte construite à la main.
 
+## Salles et couloirs sur mesure
+**+ Salle** (ou `S`) et **+ Couloir** (ou `C`) ouvrent chacun leur fenêtre. Le placement se fait ensuite [comme pour une portion](#construire-portion-par-portion).
+
+| Réglage | Salle | Couloir |
+|---|---|---|
+| **Type** | L'un des onze rôles | Taillé, arrondi ou naturel |
+| **Forme** | L'une des douze formes, quel que soit le type | Droit, coude, baïonnette, té, croix ou sinueux |
+| **Dimensions** | Largeur et hauteur, de 3 à 40 cases | Longueur jusqu'à 80 cases, largeur jusqu'à 5 |
+| **Orientation** | Quarts de tour et miroir | Quarts de tour et miroir |
+
+**Relancer** redessine ce qui est tiré au hasard : caverne, polygone, couloir sinueux, mobilier… Une salle trop petite pour sa forme devient un rectangle.
+
+Un couloir peut ne mener nulle part. S'il touche une salle ou un autre couloir, il s'ouvre dessus : c'est ainsi que l'on relie soi-même les éléments. Aucune porte n'est ajoutée, et deux salles gardent toujours un mur entre elles.
+
 ## Raccourcis
 
 | Commande | Effet |
@@ -65,14 +80,14 @@ Une portion ne reçoit une entrée ou une salle du trône que si la carte n'en a
 | Molette | Zoom autour du curseur |
 | Glisser | Déplacer la carte |
 | `N` | Nouveau donjon |
-| `P` | Ajouter une portion |
+| `P`, `S`, `C` | Ajouter une portion, une salle, un couloir |
 | `Ctrl+Z`, `Ctrl+Y` | Annuler, rétablir |
 | `E` | Exporter en JSON |
 | `R` | Recentrer |
 | `F11` | Plein écran |
 | `Ctrl+A`, `Ctrl+C`, `Ctrl+V` | Dans le champ : tout sélectionner, copier, coller |
 
-Les raccourcis `N`, `P`, `E`, `R`, `F11`, `Ctrl+Z` et `Ctrl+Y` sont inactifs pendant la saisie d'une graine.
+Les raccourcis `N`, `P`, `S`, `C`, `E`, `R`, `F11`, `Ctrl+Z` et `Ctrl+Y` sont inactifs pendant la saisie d'une graine.
 
 ## Limite connue
 Sur un grand donjon vu en entier, certains noms de salles se chevauchent : il suffit de zoomer.
