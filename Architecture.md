@@ -3,7 +3,6 @@
 | Dossier | Contenu |
 |---|---|
 | `src/gen` | Génération du donjon, **sans dépendance à SFML** (bibliothèque `dungeon-gen`) |
-| `src/render` | Dessin du donjon et animations |
 | `src/ui` | Thème, champ de saisie et menu |
 | `src/app` | Fenêtre, caméra et enchaînement des générations |
 | `tests` | Tests de la génération |
@@ -18,11 +17,12 @@ Le socle commun aux éditeurs à venir se trouve dans `libs`. Chaque bibliothèq
 | [`core`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/core) | Points, grilles, nombres aléatoires | |
 | [`algo`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/algo) | Algorithmes de génération, utilisables hors des donjons | `core` |
 | [`map`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/map) | Carte, [format JSON](Format-JSON), couches et anomalies | `core` |
+| [`render`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/render) | [Affichage de la carte](Rendu) | `map`, SFML |
 
 L'interface est en français ; le code, les commentaires et les commits sont en anglais.
 
 ## Génération en arrière-plan
-`Application::request()` enregistre la demande. La génération et le dessin tournent dans un `std::async` pendant que la carte se voile ; seul l'envoi de la texture se fait dans le fil principal. Si une nouvelle demande arrive entre-temps, le résultat devenu inutile est jeté.
+`Application::request()` enregistre la demande. La génération et le dessin tournent dans un `std::async` pendant que la carte se voile ; seul l'envoi à la carte graphique se fait dans le fil principal. Si une nouvelle demande arrive entre-temps, le résultat devenu inutile est jeté.
 
 ## Tests
 Le test génère 1 295 donjons et vérifie pour chacun que :
@@ -51,7 +51,7 @@ Il vérifie aussi que toutes les formes et toutes les largeurs de couloir appara
 3. Ajouter sa description dans `Panel.cpp` ; le bouton et les tests suivent tout seuls.
 
 **Un meuble**
-1. L'ajouter à `PropKind` et le placer dans `Furnisher` (`Furnish.cpp`).
-2. Le peindre dans `paintProp()` (`Props.cpp`).
+1. L'ajouter à `PropKind`, mettre à jour `PropKindCount` (`Decor.hpp`, dans `libs/map`) et le placer dans `Furnisher` (`Furnish.cpp`).
+2. Le peindre dans `paintProp()` (`Props.cpp`, dans `libs/render`).
 
 Ces changements modifient les donjons des graines existantes : voir [Graines](Graines).
