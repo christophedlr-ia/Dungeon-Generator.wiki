@@ -9,6 +9,8 @@
 5. [Donner un rôle aux salles](#5-donner-un-rôle-aux-salles)
 6. [Meubler et éclairer](#6-meubler-et-éclairer)
 
+Un [donjon hybride](#donjons-hybrides) répète les étapes 1 à 3 pour chacun de ses algorithmes.
+
 ## 1. Placer les salles
 
 ### Partition (`B`)
@@ -145,3 +147,13 @@ Le mobilier dépend du rôle et laisse libres les cases du tracé des couloirs. 
 | Autres | Orangée |
 
 Des détails (toiles d'araignée, os, gravats, sang) sont enfin semés un peu partout.
+
+## Donjons hybrides
+Un hybride mélange plusieurs algorithmes, chacun avec sa taille.
+
+1. **Générer chaque plan.** Chaque algorithme dessine ses salles et ses couloirs (étapes 1 à 3) sur sa propre carte.
+2. **Les emboîter.** Le plus grand plan est posé d'abord. Chacun des suivants va là où la carte reste la plus compacte, à au moins 4 cases des autres. Les plans peuvent s'imbriquer.
+3. **Les relier.** Les plans sont reliés au plus court, puis par quelques passages de plus entre salles proches. Les murs des labyrinthes sont percés le moins possible.
+4. **Terminer.** Les étapes 4 à 6 portent sur tout le donjon : il n'a qu'une entrée et qu'une salle du trône. Les salles de la grammaire gardent leur rôle, sauf son entrée et son trône, qui deviennent une grande salle et une salle de garde.
+
+La carte prend la place qu'il faut : aucun plan n'est coupé. La taille globale ne fait que resserrer ou agrandir les plans, tous dans la même proportion et de 20 % au plus, pour s'en rapprocher.

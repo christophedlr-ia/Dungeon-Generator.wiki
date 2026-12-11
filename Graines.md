@@ -30,10 +30,22 @@ BM-K7RM2QXD
 
 Le code complet suffit donc à retrouver un donjon, quels que soient les réglages en cours.
 
+## Le code d'un hybride
+
+```
+M+BGCP-K7RM2QXD
+│ │ │  └─ texte de la graine
+│ │ └──── Cavernes, en petit
+│ └────── Partition, en grand
+└──────── taille globale
+```
+
+Un [donjon hybride](Generation#donjons-hybrides) mélange plusieurs algorithmes : après le `+`, chacun est suivi de sa taille. Leur ordre ne compte pas, et un algorithme ne sert qu'une fois.
+
 ## Saisie libre
-- Un texte sans préfixe (`BONJOUR`) prend l'algorithme et la taille sélectionnés. Le code complet s'affiche ensuite.
+- Un texte sans préfixe (`BONJOUR`) prend les algorithmes et les tailles sélectionnés. Le code complet s'affiche ensuite.
 - Les minuscules deviennent des majuscules ; seuls les caractères ASCII sont acceptés.
-- Le code est limité à 24 caractères, préfixe compris.
+- Le texte est limité à 21 caractères, sans compter le préfixe.
 - `BM-ABC` et `DM-ABC` sont deux donjons sans rapport : l'algorithme et la taille font partie de la graine.
 
 ## Comment ça marche

@@ -7,7 +7,7 @@
 | `src/app` | Fenêtre du générateur et enchaînement des générations |
 | `tests` | Tests de la génération |
 
-Dans `src/gen`, `Generator.cpp` enchaîne les étapes déclarées dans `Steps.hpp` : `Layout.cpp` (salles), `Corridors.cpp` (couloirs et portes), `Furnish.cpp` (rôles, mobilier et nom).
+Dans `src/gen`, `Hybrid.cpp` assemble les donjons hybrides et `Generator.cpp` enchaîne les étapes déclarées dans `Steps.hpp` : `Layout.cpp` (salles), `Corridors.cpp` (couloirs et portes), `Furnish.cpp` (rôles, mobilier et nom).
 
 ## Bibliothèques
 Le socle commun aux éditeurs à venir se trouve dans `libs`. Chaque bibliothèque a ses tests et son `README`, se compile seule, et sera déplacée dans son propre dépôt une fois stabilisée.
@@ -31,9 +31,9 @@ Le test génère 1 295 donjons et vérifie pour chacun que :
 - toutes les cases de sol sont accessibles ;
 - il y a une entrée, une salle du trône et au moins un trésor.
 
-Pour une partie d'entre eux, il relit aussi le JSON exporté.
+Il vérifie aussi environ 350 donjons hybrides, dont toutes les paires d'algorithmes. Pour une partie des donjons, il relit le JSON exporté.
 
-Il vérifie aussi que toutes les formes et toutes les largeurs de couloir apparaissent. Chaque bibliothèque a ses propres tests. Pour voir un plan en texte :
+Enfin, il vérifie que toutes les formes et toutes les largeurs de couloir apparaissent. Chaque bibliothèque a ses propres tests. Pour voir un plan en texte :
 
 ```sh
 ./build/generator-test --show BM-ABC

@@ -9,12 +9,25 @@
 | **Copier la graine** | Place le code du donjon affiché dans le presse-papiers. |
 | **Nouveau donjon** | Tire une nouvelle graine, avec l'algorithme et la taille en cours. |
 | **Algorithme**, **Taille** | Régénèrent aussitôt, avec le même texte de graine. |
-| **Registre** | Nombre de salles, de formes, de couloirs (par largeur), de portes et de trésors. |
+| **Hybride** | Mélange plusieurs algorithmes : voir [ci-dessous](#donjons-hybrides). |
+| **Registre** | Dimensions de la carte, nombre de salles, de formes, de couloirs (par largeur), de portes et de trésors. |
 | **Noms** | Affiche ou masque les noms sur la carte. |
 | **Recentrer** | Montre tout le donjon. |
 | **Exporter** | Enregistre la structure du donjon affiché (sans mobilier ni lumières) en JSON dans `~/Dungeon-Generator`, sans jamais écraser un fichier : voir [Format JSON](Format-JSON). |
 
 Survoler une salle affiche son nom, sa forme et ses dimensions en cases.
+
+## Donjons hybrides
+Le bouton **Hybride** permet de choisir plusieurs algorithmes, chacun avec sa taille :
+
+| Action sur un algorithme | Effet |
+|---|---|
+| Clic | Petit, puis moyen, puis grand, puis retiré |
+| Clic droit | Retiré |
+
+La lettre `P`, `M` ou `G` sur le bouton rappelle la taille choisie. Il reste toujours au moins un algorithme.
+
+La **taille globale** n'est pas une limite : la carte s'agrandit autant qu'il le faut. Elle ne fait que resserrer ou agrandir un peu chaque plan ([détails](Generation#donjons-hybrides)).
 
 ## Raccourcis
 

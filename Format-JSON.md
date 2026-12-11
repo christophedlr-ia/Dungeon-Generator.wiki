@@ -46,7 +46,7 @@ L'origine est en haut à gauche, `x` va vers la droite et `y` vers le bas. L'uni
 | Champ | Contenu |
 |---|---|
 | `generator`, `name` | Générateur et version ; nom du donjon |
-| `seed` | Graine : `code` complet, `algorithm`, `size`, `text` |
+| `seed` | Graine : `code` complet, `algorithm` (plusieurs, séparés par `+`, pour un hybride), `size`, `text` |
 | `entrance`, `boss` | Salle et case de l'entrée (le point de départ) et de la salle du trône |
 | `grid` | La carte, case par case |
 | `rooms`, `corridors`, `doors` | Salles, couloirs et portes |
