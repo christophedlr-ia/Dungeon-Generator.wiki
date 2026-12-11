@@ -87,7 +87,7 @@ Une carte peut contenir des éléments (portions, salles, couloirs) [placés par
 - Formes : `rectangle`, `octagon`, `ellipse`, `diamond`, `cross`, `corner`, `tee`, `ring`, `composite`, `cave`, `polygon`, `ragged`.
 
 ### `corridors`
-`from` ou `to` vaut `null` quand ce bout ne mène à aucune salle connue. C'est le cas des couloirs [ajoutés sur mesure](Guide-utilisation#salles-et-couloirs-sur-mesure), même s'ils touchent une salle : seule `grid` dit alors où ils mènent. Un couloir [dessiné case par case](Guide-utilisation#retoucher-la-carte-à-la-main) a pour bouts la salle qu'il touche à chaque extrémité, s'il y en a une ; sa salle supprimée, le bout passe à `null`. Un té ou une croix compte pour deux couloirs.
+`from` ou `to` vaut `null` quand ce bout ne mène à aucune salle connue. C'est le cas des couloirs [ajoutés sur mesure](Guide-utilisation#salles-et-couloirs-sur-mesure), même s'ils touchent une salle : seule `grid` dit alors où ils mènent. Un couloir [dessiné case par case](Guide-utilisation#retoucher-la-carte-à-la-main) a pour bouts la salle qu'il touche à chaque extrémité, s'il y en a une ; sa salle supprimée, le bout passe à `null`. Un couloir coupé par une retouche (muré, raccourci) devient un ou plusieurs couloirs dont le bout coupé vaut `null` ; rouvert, il redevient le couloir d'origine. `path` suit donc toujours le sol : il est d'un seul tenant et ne passe jamais dans la roche. Un té ou une croix compte pour deux couloirs.
 
 `id`, `from` et `to` (salles reliées), `width` et `path` (cases, du centre d'une salle à l'autre). Les passages secondaires d'un labyrinthe ne figurent que dans `grid`.
 

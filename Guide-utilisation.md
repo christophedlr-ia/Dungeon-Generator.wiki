@@ -98,7 +98,7 @@ Chaque outil montre ce qu'il va faire avant d'agir. Construire au-delà des bord
 Un mur n'est pas enregistré à part : c'est une case de roche qui touche un sol, même par un coin. Ajouter un mur rend donc un sol à la roche, et en retirer un en fait un sol. Ouvrir un passage creuse tout droit à travers le mur jusqu'au sol d'en face : le passage fait partie de la salle si elle est des deux côtés, sinon c'est un couloir. Murs et sols ne peuvent ainsi jamais se contredire. Il n'existe pas de mur « mince » entre deux cases de sol voisines.
 
 ### Anomalies
-Rien n'est relié ni corrigé à votre place : salles condamnées, passages secrets, impasses et zones isolées sont permis. Ce qui semble incohérent est encadré de rouge et expliqué au survol, ou dans la ligne d'édition de la porte :
+Rien n'est relié ni corrigé à votre place : salles condamnées, passages secrets, impasses et zones isolées sont permis. Un couloir muré ou raccourci reste un couloir, qui mène nulle part de ce côté ; rouvert, il redevient le couloir d'origine. Ce qui semble incohérent est encadré de rouge et expliqué au survol, ou dans la ligne d'édition de la porte :
 
 | Anomalie | Cause |
 |---|---|
