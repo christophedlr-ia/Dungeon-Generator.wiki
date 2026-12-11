@@ -33,8 +33,8 @@ Un fichier existant n'est jamais écrasé, car il peut contenir le travail d'aut
 1. **Ne jamais modifier `base`.**
 2. **N'écrire que dans sa couche**, sous une clé unique et stable (`auteur.nom`, en minuscules, chiffres, points et tirets). Relancé, il remplace sa propre couche.
 3. **Recopier le reste tel quel**, y compris les champs et les couches inconnus.
-4. **Ne dépendre d'aucune autre couche.** Le résultat ne doit venir que de `base` et de ses propres réglages : c'est ce qui rend l'ordre indifférent.
-5. **Ne désigner que des éléments de `base`**, par leur `id`.
+4. **N'exiger aucune autre couche.** Il peut en lire une, par exemple pour accrocher une lumière à une torche, mais doit fonctionner sans elle : c'est ce qui rend l'ordre indifférent.
+5. **Désigner les éléments par leur `id`**, qui ne change jamais. Un objet peut disparaître de sa couche : un lien vers lui est alors une anomalie à signaler, pas une erreur.
 
 Deux couches peuvent donc poser un objet sur la même case, ou donner une même propriété à une salle : c'est le jeu qui choisit.
 
@@ -66,8 +66,10 @@ La base se limite à la structure du donjon. Le mobilier, la décoration et les 
 
 Toutes les cases praticables sont reliées entre elles. `rooms[y][x]` donne l'`id` de la salle, ou `-1`.
 
+`smoothness`, facultatif, décrit l'aspect des murs autour de chaque case, un caractère par case : `0` droits, `1` arrondis, `2` grotte naturelle.
+
 ### `rooms`
-`id`, `role`, `label` (nom français), `shape`, `bounds`, `center` (case de sol la plus proche du milieu) et `area` (nombre de cases).
+`id`, `role`, `label` (nom français), `shape`, `bounds`, `center` (case de sol la plus proche du milieu) et `area` (nombre de cases). Une salle peut aussi avoir `key` et `name`, l'identifiant et le nom choisis par l'utilisateur.
 
 - Rôles : `entrance`, `boss`, `treasure`, `hall`, `crypt`, `library`, `ritual`, `ossuary`, `flooded`, `guard`, `grotto`.
 - Formes : `rectangle`, `octagon`, `ellipse`, `diamond`, `cross`, `corner`, `tee`, `ring`, `composite`, `cave`, `polygon`, `ragged`.
@@ -84,11 +86,12 @@ Toutes les cases praticables sont reliées entre elles. `rooms[y][x]` donne l'`i
 |---|---|
 | `generator` | `name` et `version`, obligatoire |
 | `seed` | Graine de ce générateur, facultative |
+| `nextId` | Prochain `id` à donner : un `id` n'est jamais réutilisé, même après une suppression |
 | `entities` | Objets posés sur la carte (monstres, meubles, lumières…) |
 | `annotations` | Propriétés ajoutées aux éléments de la base : `rooms`, `corridors` ou `doors`, par `id` |
 | `data` | Tout ce qui n'entre pas dans les autres champs |
 
-Chaque objet de `entities` a un `id` unique dans la couche, un `type`, et un centre `x`, `y`. Il peut aussi avoir `cell` (case de sol), `room` (salle, ou `null`), `solid` (arrête les personnages), `size`, `rotation` (degrés, sens horaire) et `properties`, libre.
+Chaque objet de `entities` a un `id`, entier unique dans la couche, un `type`, et un centre `x`, `y`. Il peut aussi avoir `key` et `name` (identifiant et nom choisis par l'utilisateur), `source` (objet d'une autre couche dont il provient : `layer` et `id`), `cell` (case de sol), `room` (salle, ou `null`), `solid` (arrête les personnages), `size`, `rotation` (degrés, sens horaire) et `properties`, libre.
 
 ```json
 "layers": {
