@@ -3,8 +3,8 @@
 | Dossier | Contenu |
 |---|---|
 | `src/gen` | Génération du donjon, **sans dépendance à SFML** (bibliothèque `dungeon-gen`) |
-| `src/ui` | Thème, champ de saisie et menu |
-| `src/app` | Fenêtre, caméra et enchaînement des générations |
+| `src/ui` | Menu du générateur |
+| `src/app` | Fenêtre du générateur et enchaînement des générations |
 | `tests` | Tests de la génération |
 
 Dans `src/gen`, `Generator.cpp` enchaîne les étapes déclarées dans `Steps.hpp` : `Layout.cpp` (salles), `Corridors.cpp` (couloirs et portes), `Furnish.cpp` (rôles, mobilier et nom).
@@ -18,6 +18,7 @@ Le socle commun aux éditeurs à venir se trouve dans `libs`. Chaque bibliothèq
 | [`algo`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/algo) | Algorithmes de génération, utilisables hors des donjons | `core` |
 | [`map`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/map) | Carte, [format JSON](Format-JSON), couches et anomalies | `core` |
 | [`render`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/render) | [Affichage de la carte](Rendu) | `map`, SFML |
+| [`ui`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/ui) | Fenêtre, menu et document modifiable, base commune des éditeurs | `render` |
 
 L'interface est en français ; le code, les commentaires et les commits sont en anglais.
 
