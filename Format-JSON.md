@@ -123,6 +123,14 @@ Chaque objet de `entities` a un `id`, entier unique dans la couche, un `type`, e
 }
 ```
 
+### Couches connues
+
+| Couche | Écrite par | Description |
+|---|---|---|
+| `furniture` | [Dungeon-Furniture](https://github.com/christophedlr-ia/Dungeon-Furniture) | mobilier et décoration : [format de la couche](https://github.com/christophedlr-ia/Dungeon-Furniture/blob/main/docs/couche-furniture.md) |
+
+La bibliothèque [`dungeon-map`](https://github.com/christophedlr-ia/Dungeon-Map) lit et écrit ce format en C++, en respectant ces règles : `readMap` lit tout, `saveLayer` n'écrit qu'une couche.
+
 ## Lire le fichier dans un jeu
 1. Vérifier `format` et `version`.
 2. Construire la carte avec `base.grid`, puis placer les portes.

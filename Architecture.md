@@ -10,15 +10,15 @@
 Dans `src/gen`, `Hybrid.cpp` assemble les donjons hybrides, `Portion.cpp` génère les portions et les place, `Element.cpp` dessine les salles et les couloirs sur mesure, `Edit.cpp` applique les outils de retouche (tracés, sélections, portes) et range le décor des cases touchées, et `Generator.cpp` enchaîne les étapes déclarées dans `Steps.hpp` : `Layout.cpp` (salles), `Corridors.cpp` (couloirs et portes), `Furnish.cpp` (rôles, mobilier et nom).
 
 ## Bibliothèques
-Le socle commun aux éditeurs à venir se trouve dans `libs`. Chaque bibliothèque a ses tests et son `README`, se compile seule, et sera déplacée dans son propre dépôt une fois stabilisée.
+Le socle commun aux éditeurs est réparti en cinq bibliothèques, chacune dans son propre dépôt, que CMake télécharge à une version fixe : voir [Bibliothèques](Bibliotheques).
 
 | Bibliothèque | Contenu | Dépend de |
 |---|---|---|
-| [`core`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/core) | Points, grilles, nombres aléatoires | |
-| [`algo`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/algo) | Algorithmes de génération, utilisables hors des donjons | `core` |
-| [`map`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/map) | Carte, [format JSON](Format-JSON), couches, retouches de la structure et anomalies | `core` |
-| [`render`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/render) | [Affichage de la carte](Rendu) | `map`, SFML |
-| [`ui`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/ui) | Fenêtre, menu, boîtes de dialogue, barre d'outils, tracé à la souris et document modifiable, base commune des éditeurs | `render` |
+| [`dungeon-core`](https://github.com/christophedlr-ia/Dungeon-Core) | Points, grilles, nombres aléatoires | |
+| [`dungeon-algo`](https://github.com/christophedlr-ia/Dungeon-Algo) | Algorithmes de génération, utilisables hors des donjons | `core` |
+| [`dungeon-map`](https://github.com/christophedlr-ia/Dungeon-Map) | Carte, [format JSON](Format-JSON), couches, retouches de la structure et anomalies | `core` |
+| [`dungeon-render`](https://github.com/christophedlr-ia/Dungeon-Render) | [Affichage de la carte](Rendu) | `map`, SFML |
+| [`dungeon-ui`](https://github.com/christophedlr-ia/Dungeon-UI) | Fenêtre, menu, boîtes de dialogue, barre d'outils, tracé à la souris et document modifiable, base commune des éditeurs | `render` |
 
 L'interface est en français ; le code, les commentaires et les commits sont en anglais.
 
@@ -32,7 +32,7 @@ Les trois fenêtres d'ajout (`src/ui`) dérivent de `ElementDialog`, qui gère l
 ## Retouches
 `StructureEditor` (`src/app`) gère la barre d'outils, l'aperçu et les anomalies. Chaque retouche passe par `Application`, qui la garde pour l'annulation avec la zone touchée. Elle s'applique directement, sans arrière-plan : seules les cases de cette zone sont redessinées (`Scene::refresh`) et ré-éclairées (`LightMap::refresh`), en quelques millisecondes même sur une grande carte, contre près de deux secondes pour tout redessiner.
 
-Dans `libs/map`, `Edit.hpp` modifie les cases (`setFloor`, `setRock`, `removeWall`, `openingAt`), les portes (`addDoor`, `fitDoor`) et agrandit la carte (`growToHold`). `tidy` met ensuite à jour ce qui découle des cases (salles, tracés des couloirs) sans rien relier ni créer. `findMapAnomalies` relève les incohérences, que l'éditeur affiche sans les corriger.
+Dans [`dungeon-map`](https://github.com/christophedlr-ia/Dungeon-Map), `Edit.hpp` modifie les cases (`setFloor`, `setRock`, `removeWall`, `openingAt`), les portes (`addDoor`, `fitDoor`) et agrandit la carte (`growToHold`). `tidy` met ensuite à jour ce qui découle des cases (salles, tracés des couloirs) sans rien relier ni créer. `findMapAnomalies` relève les incohérences, que l'éditeur affiche sans les corriger.
 
 ## Tests
 Le test génère 1 295 donjons et vérifie pour chacun que :
@@ -46,7 +46,7 @@ Un second test vérifie plus de mille portions : d'un seul tenant, avec le bon n
 
 Un troisième test applique chaque outil de retouche à des donjons de tous les algorithmes et à des cartes vierges : identifiants fixes et jamais redonnés, agrandissement, export relu à l'identique, anomalies signalées.
 
-Enfin, le premier vérifie que toutes les formes et toutes les largeurs de couloir apparaissent. Chaque bibliothèque a ses propres tests. Pour voir un plan en texte :
+Enfin, le premier vérifie que toutes les formes et toutes les largeurs de couloir apparaissent. Chaque bibliothèque a ses propres tests, dans son dépôt. Pour voir un plan en texte :
 
 ```sh
 ./build/generator-test --show BM-ABC
@@ -55,17 +55,19 @@ Enfin, le premier vérifie que toutes les formes et toutes les largeurs de coulo
 ## Étendre
 
 **Une forme de salle**
-1. L'ajouter à `Shape`, mettre à jour `ShapeCount`, son nom et son identifiant JSON (`Map.hpp` et `Map.cpp`, dans `libs/map`).
+1. L'ajouter à `Shape`, mettre à jour `ShapeCount`, son nom et son identifiant JSON (`Map.hpp` et `Map.cpp`, dans [`dungeon-map`](https://github.com/christophedlr-ia/Dungeon-Map)), puis publier une nouvelle version de la bibliothèque (voir [Bibliothèques](Bibliotheques#faire-évoluer-une-bibliothèque)).
 2. La dessiner dans `buildShape()` et la rendre possible dans `randomShape()` (`Shapes.cpp`).
 3. Si ses murs sont courbes, l'ajouter au lissage dans `addRoom()` (`Layout.cpp`).
 
 **Un algorithme**
 1. L'ajouter à `Algorithm` et sa lettre à `AlgorithmLetters`, et mettre à jour `AlgorithmCount` (`Seed.hpp`, `Seed.cpp`), ainsi que son nom et son identifiant JSON (`Dungeon.cpp`).
-2. Écrire une fonction `layout…`, à partir des algorithmes de `libs/algo`, qui pose les salles et renvoie de quoi toutes les relier, et l'appeler dans `generate()`.
+2. Écrire une fonction `layout…`, à partir des algorithmes de [`dungeon-algo`](https://github.com/christophedlr-ia/Dungeon-Algo), qui pose les salles et renvoie de quoi toutes les relier, et l'appeler dans `generate()`.
 3. Ajouter sa description dans `Panel.cpp` ; le bouton et les tests suivent tout seuls.
 
 **Un meuble**
-1. L'ajouter à `PropKind`, mettre à jour `PropKindCount` (`Decor.hpp`, dans `libs/map`) et le placer dans `Furnisher` (`Furnish.cpp`).
-2. Le peindre dans `paintProp()` (`Props.cpp`, dans `libs/render`).
+1. L'ajouter **à la fin** de `PropKind`, mettre à jour `PropKindCount`, et lui donner un identifiant et un nom (`Decor.hpp` et `Decor.cpp`, dans [`dungeon-map`](https://github.com/christophedlr-ia/Dungeon-Map)).
+2. Le peindre dans `paintProp()` (`Props.cpp`, dans [`dungeon-render`](https://github.com/christophedlr-ia/Dungeon-Render)), publier les deux bibliothèques et mettre à jour les versions dans `CMakeLists.txt` (voir [Bibliothèques](Bibliotheques#faire-évoluer-une-bibliothèque)).
+3. Le placer dans `Furnisher` (`Furnish.cpp`). Un objet est placé au centre de sa case ; `prop()` décale de lui-même la table, qui tient sur deux cases, au milieu des deux, là où `dungeon-render` la dessine.
+4. Pour qu'on puisse aussi le poser dans [Dungeon-Furniture](https://github.com/christophedlr-ia/Dungeon-Furniture), l'ajouter à son catalogue.
 
 Ces changements modifient les donjons des graines existantes : voir [Graines](Graines).

@@ -2,7 +2,7 @@
 
 Aucune image n'est chargée : seules deux polices libres (*Pirata One* et *Almendra*, licence OFL) sont fournies.
 
-Le rendu se trouve dans la bibliothèque [`render`](https://github.com/christophedlr-ia/Dungeon-Generator/tree/main/libs/render), commune à tous les éditeurs. Elle demande une carte graphique gérant les shaders.
+Le rendu se trouve dans la bibliothèque [`dungeon-render`](https://github.com/christophedlr-ia/Dungeon-Render), commune à tous les éditeurs. Elle demande une carte graphique gérant les shaders.
 
 ## Préparer les images
 Le processeur prépare les images sur plusieurs fils d'exécution et sans bloquer la fenêtre (`dg::render`). Une case fait 32 pixels, moins si la carte graphique limite la taille des textures.

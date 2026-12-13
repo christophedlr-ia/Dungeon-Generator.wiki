@@ -13,3 +13,7 @@ Tous les visuels sont produits par le code.
 - [Génération](Generation) : algorithmes, salles, couloirs, portes et mobilier
 - [Rendu](Rendu) : pierres, lumière et animations
 - [Architecture](Architecture) : organisation du code, tests et points d'extension
+- [Bibliothèques](Bibliotheques) : le socle commun aux éditeurs, ses dépôts et ses versions
+
+## Autres éditeurs
+- [Dungeon-Furniture](https://github.com/christophedlr-ia/Dungeon-Furniture) : meubler et décorer un donjon exporté
